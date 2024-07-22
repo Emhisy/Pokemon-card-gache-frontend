@@ -14,18 +14,6 @@
         )
         0% var(--bg-x) / 500% 1000%;
 
-    --rainbow2: repeating-linear-gradient(
-            0deg,
-            hsla(283, 49%, 60%, 0.75) calc(var(--space) * 1),
-            hsla(2, 70%, 58%, 0.75) calc(var(--space) * 2),
-            hsla(53, 67%, 53%, 0.75) calc(var(--space) * 3),
-            hsla(93, 56%, 52%, 0.75) calc(var(--space) * 4),
-            hsla(176, 38%, 50%, 0.75) calc(var(--space) * 5),
-            hsla(228, 100%, 77%, 0.75) calc(var(--space) * 6),
-            hsla(283, 49%, 61%, 0.75) calc(var(--space) * 7)
-        )
-        0% var(--bg-x) / 500% 1000%;
-
     --diagonal: repeating-linear-gradient(
             133deg,
             #0e152e 0%,
@@ -63,7 +51,7 @@
     background-position: center center;
 }
 
-/* first crazy blend  */
+/* shine  */
 .card[data-rarity='rare ultra'] .card__layer2,
 .card[data-rarity='rare ultra'] .card__layer2::after {
     clip-path: inset(0 0 1px 0 round 25px);

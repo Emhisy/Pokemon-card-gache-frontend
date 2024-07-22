@@ -18,9 +18,13 @@ function throttle<T extends (...args: any[]) => any>(
     };
 }
 
-export default function CardComponent(rarity: String) {
+export default function CardComponent(rarity: String, url: String) {
     const [fromCenter, setFromCenter] = useState(0);
-
+    const cardRarityOpacity = {
+        'rare ultra': 5,
+        'radiant rare': 2,
+        'trainer gallery rare holo': 3,
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const onMouseMove = useCallback(
         throttle((e: MouseEvent<HTMLDivElement>) => {
@@ -29,8 +33,11 @@ export default function CardComponent(rarity: String) {
             const w = card.clientWidth;
             const h = card.clientHeight;
 
-            let X = (e.clientX - box.left) / w;
-            let Y = (e.clientY - box.top) / h;
+            let fromTop = e.clientY - box.top;
+            let fromLeft = e.clientX - box.left;
+
+            let X = fromLeft / w;
+            let Y = fromTop / h;
 
             let r_x = -(X - 0.5) * 26;
             let r_y = (Y - 0.5) * 26;
@@ -38,32 +45,59 @@ export default function CardComponent(rarity: String) {
             let bg_x = 40 + 20 * X;
             let bg_y = 40 + 20 * Y;
 
-            document.documentElement.style.setProperty('--x', 100 * X + '%');
-            document.documentElement.style.setProperty('--y', 100 * Y + '%');
-
-            document.documentElement.style.setProperty('--bg-x', bg_x + '%');
-            document.documentElement.style.setProperty('--bg-y', bg_y + '%');
-
-            document.documentElement.style.setProperty('--r-x', r_x + 'deg');
-            document.documentElement.style.setProperty('--r-y', r_y + 'deg');
-            document.documentElement.style.setProperty('--transition', '');
-
             const centerX = box.width / 2;
             const centerY = box.height / 2;
 
             setFromCenter(
-                (Math.abs(centerX - (e.clientX - box.left)) / centerX +
-                    Math.abs(centerY - (e.clientY - box.top)) / centerY) /
-                    5
+                (Math.abs(centerX - fromLeft) / centerX +
+                    Math.abs(centerY - fromTop) / centerY) /
+                    (cardRarityOpacity[rarity] ?? 2)
+            );
+
+            document.documentElement.style.setProperty(
+                '--x',
+                (100 * X).toFixed(2) + '%'
+            );
+            document.documentElement.style.setProperty(
+                '--y',
+                (100 * Y).toFixed(2) + '%'
+            );
+
+            document.documentElement.style.setProperty(
+                '--bg-x',
+                bg_x.toFixed(2) + '%'
+            );
+            document.documentElement.style.setProperty(
+                '--bg-y',
+                bg_y.toFixed(2) + '%'
+            );
+
+            document.documentElement.style.setProperty(
+                '--r-x',
+                r_x.toFixed(2) + 'deg'
+            );
+            document.documentElement.style.setProperty(
+                '--r-y',
+                r_y.toFixed(2) + 'deg'
+            );
+            document.documentElement.style.setProperty('--transition', '');
+
+            document.documentElement.style.setProperty(
+                '--pointer-from-top',
+                fromTop.toFixed(0) + '%'
+            );
+            document.documentElement.style.setProperty(
+                '--pointer-from-left',
+                fromLeft.toFixed(0) + '%'
             );
 
             document.documentElement.style.setProperty(
                 '--pointer-from-center',
                 (
-                    (Math.abs(centerX - (e.clientX - box.left)) / centerX +
-                        Math.abs(centerY - (e.clientY - box.top)) / centerY) /
+                    (Math.abs(centerX - fromLeft) / centerX +
+                        Math.abs(centerY - fromTop) / centerY) /
                     2
-                ).toString()
+                ).toFixed(2)
             );
         }, 30),
         []
@@ -98,7 +132,7 @@ export default function CardComponent(rarity: String) {
         <main id="app">
             <section className="cards">
                 <div
-                    className="card relative rounded-xl bg-white transition-transform duration-400 ease-out will-change-transform"
+                    className="card fire relative rounded-xl bg-white transition-transform duration-400 ease-out will-change-transform"
                     onMouseMove={onMouseMove}
                     onMouseLeave={onMouseLeave}
                     data-rarity={rarity}
@@ -112,16 +146,18 @@ export default function CardComponent(rarity: String) {
                                     width: 383,
                                 }}
                             >
-                                <img
-                                    src="https://images.pokemontcg.io/swsh6/196_hires.png"
-                                    alt="card"
-                                />
+                                <img src={url} alt="card" />
                             </div>
-                            <div className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>
+                            <div
+                                className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
+                                style={{
+                                    opacity: fromCenter ?? 0,
+                                }}
+                            ></div>
                             <div
                                 className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
                                 style={{
-                                    opacity: fromCenter,
+                                    opacity: fromCenter ?? 0,
                                 }}
                             ></div>
                         </div>
