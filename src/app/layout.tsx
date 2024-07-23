@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import './css/card.css';
-import './css/illusion-mask.css';
-import './css/cosmos-middle.css';
-import './css/radiant.css';
-import './css/trainer-gallery-holo.css';
+import './style/card.css';
+import './style/illusion-mask.css';
+import './style/cosmos-middle.css';
+import './style/radiant.css';
+import './style/trainer-gallery-holo.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
