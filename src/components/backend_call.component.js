@@ -11,6 +11,7 @@ export async function getDataFromBackend(
             // if(showProcess)
             let headers = new Headers();
             headers.append('Content-Type', 'application/json');
+            headers.append('sessionid', localStorage.getItem('SessionId'));
             let data = {
                 method,
                 headers,

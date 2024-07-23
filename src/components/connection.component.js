@@ -16,7 +16,6 @@ export async function ConnectionComponent(sessionId) {
             'POST',
             true
         );
-        console.log(response);
         if (!response?.discordId && !response?.pseudo) {
             return false;
         }
