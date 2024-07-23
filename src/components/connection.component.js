@@ -1,0 +1,31 @@
+import { getDataFromBackend } from './backend_call.component';
+
+export async function ConnectionComponent(sessionId) {
+    const saveSessionId = async (value) => {
+        value =
+            value ?? document.getElementById('sessionId')?.textContent ?? '';
+        if (!value) {
+            return false;
+        }
+
+        localStorage.setItem('SessionId', value);
+
+        const response = await getDataFromBackend(
+            '/login',
+            { sessionId },
+            'POST',
+            true
+        );
+        console.log(response);
+        if (!response?.discordId && !response?.pseudo) {
+            return false;
+        }
+
+        localStorage.setItem('pseudo', await response?.pseudo);
+        return true;
+    };
+
+    sessionId = sessionId ?? localStorage.getItem('SessionId') ?? '';
+
+    return await saveSessionId(sessionId);
+}
