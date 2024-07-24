@@ -57,7 +57,7 @@ function App() {
         return (
             <Timer
                 endTimestamp={
-                    parseInt(localStorage.getItem('lastTimePull')) + 14400
+                    parseInt(localStorage.getItem('lastTimePull')) + 60 * 5
                 }
             />
         );
