@@ -23,10 +23,12 @@ const Timer = ({ endTimestamp }) => {
     useEffect(() => {
         const timer = setInterval(() => {
             const timeLeft = calculateTimeLeft();
-            if (timeLeft.M === 0 && timeLeft.S === 0 && timeLeft.H === 0) {
-                window.location.reload();
-            }
             setTimeLeft(timeLeft);
+
+            if (Object.keys(timeLeft).length === 0) {
+                clearInterval(timer);
+                window.location.reload(); // Refresh the page when time is up
+            }
         }, 1000);
 
         setCategoryClasses({
