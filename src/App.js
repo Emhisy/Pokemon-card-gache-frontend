@@ -14,7 +14,7 @@ function App() {
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [ladder, setLadder] = useState([]);
-    const pullTimer = 60 * 60 * 5;
+    const pullTimer = 60 * 5;
     const isTooSoon =
         pullTimer >=
         Math.floor(Date.now() / 1000) - localStorage.getItem('lastTimePull');
