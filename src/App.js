@@ -14,7 +14,7 @@ function App() {
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [ladder, setLadder] = useState([]);
-    const pullTimer = 60 * 5;
+    const pullTimer = 60 * 60 * 5;
     const isTooSoon =
         pullTimer >=
         Math.floor(Date.now() / 1000) - localStorage.getItem('lastTimePull');
@@ -41,14 +41,22 @@ function App() {
     };
 
     const invocationButton = (
-        <div className="flex justify-center items-center h-80">
-            <button
-                className="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700"
-                onClick={handleInvocationClick}
-            >
-                Invocation
-            </button>
-        </div>
+        <>
+            <div className="flex flex-col justify-center items-center h-80">
+                <button
+                    class="py-2 px-6 bg-white text-4xl text-gray-800 font-bold rounded border-b-2 border-green-500 hover:border-green-600 hover:bg-green-500 hover:text-white shadow-md inline-flex items-center"
+                    onClick={handleInvocationClick}
+                >
+                    <span class="mr-2">Invocation</span>
+                </button>
+                <a
+                    href="https://www.pokecardex.com/series/TWM"
+                    className="mb-5 text-center text-lg  mt-4 hover:text-blue-500"
+                >
+                    liste des cartes
+                </a>
+            </div>
+        </>
     );
 
     if (isLoading) {
@@ -60,11 +68,17 @@ function App() {
     }
     if (isTooSoon) {
         return (
-            <Timer
-                endTimestamp={
-                    parseInt(localStorage.getItem('lastTimePull')) + pullTimer
-                }
-            />
+            <>
+                <Timer
+                    endTimestamp={
+                        parseInt(localStorage.getItem('lastTimePull')) +
+                        pullTimer
+                    }
+                />
+                <div>
+                    <Ladder results={ladder} />
+                </div>
+            </>
         );
     }
     if (!results.length) {
@@ -80,9 +94,6 @@ function App() {
         return (
             <>
                 <div>{ResultInvocationComponent(results)}</div>
-                <div>
-                    <Ladder results={ladder} />
-                </div>
             </>
         );
     }

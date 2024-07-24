@@ -7,7 +7,7 @@ const Timer = ({ endTimestamp }) => {
 
         if (difference > 0) {
             timeLeft = {
-                J: Math.floor(difference / (60 * 60 * 24)),
+                // J: Math.floor(difference / (60 * 60 * 24)),
                 H: Math.floor((difference / (60 * 60)) % 24),
                 M: Math.floor((difference / 60) % 60),
                 S: Math.floor(difference % 60),
@@ -18,45 +18,49 @@ const Timer = ({ endTimestamp }) => {
     };
 
     const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+    const [categoryClasses, setCategoryClasses] = useState({});
 
     useEffect(() => {
         const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft());
         }, 1000);
 
+        setCategoryClasses({
+            H: `category-${Math.floor(Math.random() * 19) + 1}`,
+            M: `category-${Math.floor(Math.random() * 19) + 1}`,
+            S: `category-${Math.floor(Math.random() * 19) + 1}`,
+        });
+
         return () => clearInterval(timer);
     }, [endTimestamp]);
+    const padWithZero = (number) => {
+        return number.toString().padStart(2, '0');
+    };
 
-    const timerComponents = [];
-
-    const timeLeftKeys = Object.keys(timeLeft);
-
-    timeLeftKeys.forEach((interval, index) => {
-        if (!timeLeft[interval]) {
-            return;
-        }
-
-        timerComponents.push(
-            <span key={interval}>
-                {timeLeft[interval]}
-                {index < timeLeftKeys.length - 1 ? ':' : ''}
-            </span>
-        );
-    });
+    const timerComponents = Object.keys(timeLeft).map((interval) => (
+        <div
+            key={interval}
+            className={`flex flex-col items-center p-4 m-4 w-64 h-64 rounded-lg justify-center ${categoryClasses[interval]}`}
+        >
+            <div className="overlay relative w-full h-full flex items-center justify-center">
+                <span className="text-8xl font-bold">
+                    {padWithZero(timeLeft[interval])}
+                </span>
+            </div>
+        </div>
+    ));
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100">
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-                <h1 className="text-2xl font-bold mb-4 text-center">
-                    Temps Restant
-                </h1>
-                <div className="text-4xl font-bold text-center">
-                    {timerComponents.length ? (
-                        timerComponents
-                    ) : (
-                        <span>Time's up!</span>
-                    )}
-                </div>
+        <div
+            id="clock"
+            className="flex items-center justify-center min-h-screen"
+        >
+            <div className="flex justify-center">
+                {timerComponents.length ? (
+                    timerComponents
+                ) : (
+                    <span>Time's up!</span>
+                )}
             </div>
         </div>
     );

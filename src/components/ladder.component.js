@@ -17,10 +17,15 @@ export const Ladder = ({ results }) => {
         });
     };
     return (
-        <div className="flex justify-center items-center min-h-screen p-4 bg-gray-100">
-            <div className="flex flex-wrap gap-6 justify-center">
-                {formatResults(results)}
+        <>
+            <div className="mb-5 text-center text-lg font-semibold">
+                20 dernières cartes tirer avec une rareté au dessus de holo
             </div>
-        </div>
+            <div className="flex justify-center items-center min-h-screen p-4 ">
+                <div className="flex flex-wrap gap-6 justify-center">
+                    {formatResults(results)}
+                </div>
+            </div>
+        </>
     );
 };
