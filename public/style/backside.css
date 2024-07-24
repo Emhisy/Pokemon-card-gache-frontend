@@ -1,0 +1,150 @@
+@property --gradiant-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+@keyframes rotation {
+    0% {
+        --gradiant-angle: 0deg;
+    }
+    100% {
+        --gradiant-angle: 360deg;
+    }
+}
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+:root {
+    --bs--clr-1: #d5f32e;
+    --bs--clr-2: #11d1e2;
+    --bs--clr-3: #ce6c11;
+    --bs--clr-4: #52e245;
+    --bs--clr-5: #637c54;
+}
+
+.card .card__back__rotate {
+    backface-visibility: hidden;
+}
+
+.card__back__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card[data-series='scarlet_purple'] .card__back__shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px; /* Adjust the radius to match the card's */
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); /* Glowing effect */
+    pointer-events: none; /* Ensure it doesn't interfere with card interactions */
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.7;
+}
+
+.card[data-rarity='illustration_rare'][data-series='scarlet_purple']
+    .card__back__shine::before,
+.card[data-rarity='illustration_rare'][data-series='scarlet_purple']
+    .card__back__shine::after,
+.card[data-rarity='ultra_rare'][data-series='scarlet_purple']
+    .card__back__shine::before,
+.card[data-rarity='ultra_rare'][data-series='scarlet_purple']
+    .card__back__shine::after,
+.card[data-rarity='hyper_rare'][data-series='scarlet_purple']
+    .card__back__shine::before,
+.card[data-rarity='hyper_rare'][data-series='scarlet_purple']
+    .card__back__shine::after {
+    --step: 5%;
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: inherit;
+
+    background: radial-gradient(
+            ellipse farthest-corner at right bottom,
+            #fedb37 0%,
+            #fdb931 8%,
+            #9f7928 30%,
+            #8a6e2f 40%,
+            transparent 80%
+        ),
+        radial-gradient(
+            ellipse farthest-corner at left top,
+            #ffffff 0%,
+            #ffffac 8%,
+            #ffd667 25%,
+            #ffc640 62.5%,
+            #c79c37 100%
+        );
+    animation: rotation 5s linear infinite;
+}
+
+.card[data-series='scarlet_purple'] .card__back__shine::after {
+    filter: blur(3.5rem);
+}
+
+.card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
+    .card__back__shine::before,
+.card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
+    .card__back__shine::after {
+    --step: 5%;
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: inherit;
+    background: linear-gradient(
+        var(--gradiant-angle),
+        hsl(93, 56%, 50%),
+        hsl(176, 54%, 49%),
+        hsl(228, 59%, 55%),
+        hsl(326, 59%, 51%),
+        hsl(228, 59%, 55%),
+        hsl(176, 54%, 49%),
+        hsl(93, 56%, 50%)
+    );
+    animation: rotation 5s linear infinite;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 50% 0%;
+    }
+    100% {
+        background-position: 50% 100%;
+    }
+}
+.card[data-rarity='double_rare'][data-series='scarlet_purple']
+    .card__back__shine::before,
+.card[data-rarity='double_rare'][data-series='scarlet_purple']
+    .card__back__shine::after {
+    --step: 5%;
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        180deg,
+        rgb(150, 153, 156),
+        rgb(216, 218, 219),
+        rgb(150, 153, 156),
+        rgb(216, 218, 219),
+        rgb(150, 153, 156)
+    );
+    background-size: 200% 200%;
+    animation: gradient 3s linear infinite;
+}

@@ -1020,7 +1020,7 @@ export const sv6Card = {
             },
         },
     ],
-    holographique: [
+    rare: [
         {
             id: 'sv6-19',
             images: {

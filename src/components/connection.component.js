@@ -21,6 +21,7 @@ export async function ConnectionComponent(sessionId) {
         }
 
         localStorage.setItem('pseudo', await response?.pseudo);
+        localStorage.setItem('lastTimePull', await response?.lastTimePull);
         return true;
     };
 

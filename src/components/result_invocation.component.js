@@ -2,15 +2,23 @@ import CardComponent from './card.component';
 
 export default function ResultInvocationComponent(results) {
     const formatResults = (results) => {
-        let index = 0;
-        return results.map((result) => {
-            index++;
-            return CardComponent(index, result.images.large, result.rarity);
+        return results.map((result, index) => {
+            console.log(result);
+            return (
+                <div className="m-12 " key={index}>
+                    <CardComponent
+                        imageUrl={result.images.large}
+                        CardRarity={result.rarity}
+                    />
+                </div>
+            );
         });
     };
     return (
-        <>
-            <div className="flex flex-wrap">{formatResults(results)}</div>
-        </>
+        <div className="flex justify-center items-center min-h-screen p-4 bg-gray-100">
+            <div className="flex flex-wrap gap-6 justify-center">
+                {formatResults(results)}
+            </div>
+        </div>
     );
 }

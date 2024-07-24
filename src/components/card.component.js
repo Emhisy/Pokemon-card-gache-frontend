@@ -1,9 +1,23 @@
-export default function CardComponent(key, url, CardRarity = 'common') {
+import { useState } from 'react';
+
+export default function CardComponent({ imageUrl, CardRarity }) {
     // const [fromCenter, setFromCenter] = useState(0);
+    const [fromTop, setFromTop] = useState(0);
+    const [fromLeft, setFromLeft] = useState(0);
+    const [x, setX] = useState('0%');
+    const [y, setY] = useState('0%');
+    const [bgX, setBgX] = useState('0%');
+    const [bgY, setBgY] = useState('0%');
+    const [rX, setRX] = useState('0deg');
+    const [rY, setRY] = useState('0deg');
+    const [pointerFromCenter, setPointerFromCenter] = useState('0');
+    const [transition, setTransition] = useState('transform 0.4s ease-out');
+    // const [transform, setTransform] = useState(`rotateX(0deg) rotateY(0deg)`);
+
     const cardRarityOpacity = {
         common: 1,
         uncommon: 2,
-        holographique: 2,
+        rare: 2,
         double_rare: 2,
         illustration_rare: 2,
         hyper_rare: 5,
@@ -14,146 +28,120 @@ export default function CardComponent(key, url, CardRarity = 'common') {
         'trainer gallery rare holo': 3,
     };
 
-    const onMouseMove = () => {};
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    // const onMouseMove = useCallback(
-    //     throttle((e: MouseEvent<HTMLDivElement>) => {
-    //         const card = e.currentTarget;
-    //         const box = card.getBoundingClientRect();
-    //         const w = card.clientWidth;
-    //         const h = card.clientHeight;
+    const onMouseMove = (e) => {
+        const card = e.currentTarget;
+        const box = card.getBoundingClientRect();
+        const w = card.clientWidth;
+        const h = card.clientHeight;
+        let fromTop = e.clientY - box.top;
+        let fromLeft = e.clientX - box.left;
+        let X = fromLeft / w;
+        let Y = fromTop / h;
+        let rX = -(X - 0.5) * 26;
+        let rY = (Y - 0.5) * 26;
+        let bgX = 40 + 20 * X;
+        let bgY = 40 + 20 * Y;
 
-    //         let fromTop = e.clientY - box.top;
-    //         let fromLeft = e.clientX - box.left;
+        setFromLeft(fromLeft);
+        setFromTop(fromTop);
+        setX(X);
+        setY(Y);
+        setRX(rX + 'deg');
+        setRY(rY + 'deg');
+        setBgX(bgX);
+        setBgY(bgY);
+        // console.log(X, Y, rX, rY, bgX, bgY);
 
-    //         let X = fromLeft / w;
-    //         let Y = fromTop / h;
-
-    //         let r_x = -(X - 0.5) * 26;
-    //         let r_y = (Y - 0.5) * 26;
-
-    //         let bg_x = 40 + 20 * X;
-    //         let bg_y = 40 + 20 * Y;
-
-    //         const centerX = box.width / 2;
-    //         const centerY = box.height / 2;
-
-    //         setFromCenter(
-    //             (Math.abs(centerX - fromLeft) / centerX +
-    //                 Math.abs(centerY - fromTop) / centerY) /
-    //                 (cardRarityOpacity[rarity] ?? 2)
-    //         );
-
-    //         document.documentElement.style.setProperty(
-    //             '--x',
-    //             (100 * X).toFixed(2) + '%'
-    //         );
-    //         document.documentElement.style.setProperty(
-    //             '--y',
-    //             (100 * Y).toFixed(2) + '%'
-    //         );
-
-    //         document.documentElement.style.setProperty(
-    //             '--bg-x',
-    //             bg_x.toFixed(2) + '%'
-    //         );
-    //         document.documentElement.style.setProperty(
-    //             '--bg-y',
-    //             bg_y.toFixed(2) + '%'
-    //         );
-
-    //         document.documentElement.style.setProperty(
-    //             '--r-x',
-    //             r_x.toFixed(2) + 'deg'
-    //         );
-    //         document.documentElement.style.setProperty(
-    //             '--r-y',
-    //             r_y.toFixed(2) + 'deg'
-    //         );
-    //         document.documentElement.style.setProperty('--transition', '');
-
-    //         document.documentElement.style.setProperty(
-    //             '--pointer-from-top',
-    //             fromTop.toFixed(0) + '%'
-    //         );
-    //         document.documentElement.style.setProperty(
-    //             '--pointer-from-left',
-    //             fromLeft.toFixed(0) + '%'
-    //         );
-
-    //         document.documentElement.style.setProperty(
-    //             '--pointer-from-center',
-    //             (
-    //                 (Math.abs(centerX - fromLeft) / centerX +
-    //                     Math.abs(centerY - fromTop) / centerY) /
-    //                 2
-    //             ).toFixed(2)
-    //         );
-    //     }, 30),
-    //     []
-    // );
+        const centerX = box.width / 2;
+        const centerY = box.height / 2;
+        setPointerFromCenter(
+            (
+                (Math.abs(centerX - fromLeft) / centerX +
+                    Math.abs(centerY - fromTop) / centerY) /
+                2
+            ).toFixed(2)
+        );
+        setTransition('');
+    };
 
     const onMouseLeave = () => {
-        return;
-        // Use CSS transition to smoothly reset the transform and other properties
         setTimeout(() => {
-            document.documentElement.style.setProperty('--x', '0%');
-            document.documentElement.style.setProperty('--y', '0%');
-
-            document.documentElement.style.setProperty('--bg-x', '0%');
-            document.documentElement.style.setProperty('--bg-y', '0%');
-
-            document.documentElement.style.setProperty('--r-x', '0deg');
-            document.documentElement.style.setProperty('--r-y', '0deg');
-
-            document.documentElement.style.setProperty(
-                '--pointer-from-center',
-                '0'
-            );
-            // setFromCenter(0);
-
-            document.documentElement.style.setProperty(
-                '--transition',
-                'transform 0.4s ease-out'
-            );
+            setFromLeft(0);
+            setFromTop(0);
+            setX('0%');
+            setY('0%');
+            setRX('0deg');
+            setRY('0deg');
+            setBgX('0%');
+            setBgY('0%');
+            setPointerFromCenter('0');
+            setTransition('transform 0.4s ease-out');
         }, 1000);
+    };
+
+    const [isFlipped, setIsFlipped] = useState(true);
+    const handleCardClick = (e) => {
+        setIsFlipped(!isFlipped);
     };
 
     return (
         <div
-            className="card fire relative rounded-xl bg-white transition-transform duration-400 ease-out will-change-transform"
-            onMouseMove={onMouseMove}
-            onMouseLeave={onMouseLeave}
-            data-rarity={CardRarity}
-            key={key}
+            className="centered"
+            style={{
+                '--x': x,
+                '--y': y,
+                '--r-x': rX,
+                '--r-y': rY,
+                '--bg-x': x,
+                '--bg-y': y,
+                '--pointer-from-top': fromTop,
+                '--pointer-from-left': fromLeft,
+                '--pointer-from-center': pointerFromCenter,
+            }}
         >
-            <div className="card__wrapper">
-                <div className="card__3d relative">
-                    <div
-                        className="card__image"
-                        style={{
-                            width: 300,
-                            height: 417,
-                        }}
-                    >
-                        <img src={url} alt="card" />
+            <div className="card__3d">
+                <div
+                    onClick={handleCardClick}
+                    className={`card card__rotate relative x ${
+                        isFlipped ? 'card__flip__rotate' : ''
+                    }  relative rounded-xl`}
+                    style={{
+                        width: 300,
+                        height: '417 !important',
+                    }}
+                    onMouseMove={onMouseMove}
+                    onMouseLeave={onMouseLeave}
+                    data-rarity={CardRarity}
+                    data-series="scarlet_purple"
+                >
+                    <div className="card__front__rotate">
+                        <div className="card__image">
+                            <img src={imageUrl} alt="front" />
+                        </div>
+                        <div
+                            className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
+                            style={
+                                {
+                                    // opacity: fromCenter ?? 0,
+                                }
+                            }
+                        ></div>
+                        <div
+                            className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
+                            style={
+                                {
+                                    // opacity: fromCenter ?? 0,
+                                }
+                            }
+                        ></div>
                     </div>
-                    <div
-                        className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
-                        style={
-                            {
-                                // opacity: fromCenter ?? 0,
-                            }
-                        }
-                    ></div>
-                    <div
-                        className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
-                        style={
-                            {
-                                // opacity: fromCenter ?? 0,
-                            }
-                        }
-                    ></div>
+
+                    <div className="card__back__rotate absolute top-0 left-0 w-full h-full">
+                        <div className="card__back__image">
+                            <img src="./img/backside.png" alt="back" />
+                        </div>
+                        <div className="card__back__shine rounded-xl"></div>
+                    </div>
                 </div>
             </div>
         </div>

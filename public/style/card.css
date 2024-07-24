@@ -1,6 +1,5 @@
-.card {
+/* .card {
     background: transparent;
-    /* background: black; */
     width: 383px;
     height: 534px;
     box-sizing: border-box;
@@ -56,7 +55,7 @@
 
     --clip-trainer: inset(14.5% 8.5% 48.2% 8.5%);
     --clip-borders: inset(2.8% 4% round 2.55% / 1.5%);
-}
+} */
 
 .card.water {
     --card-glow: hsl(192, 97%, 60%);
@@ -97,13 +96,12 @@
 
 .card__3d {
     transform: rotateY(var(--r-x)) rotateX(var(--r-y));
-    transition: transform 0.4s ease-out;
-    position: absolute;
+    width: fit-content;
     inset: 0;
-    /* clip-path: inset(0 0 0 0 round 48px); */
+    clip-path: inset(0 0 0 0 round 25px);
 }
 
-.card__image {
+/* .card__image {
     clip-path: inset(0 0 1px 0 round 25px);
 }
 
@@ -130,4 +128,4 @@
     );
     opacity: var(--card-opacity);
     mix-blend-mode: overlay;
-}
+} */
