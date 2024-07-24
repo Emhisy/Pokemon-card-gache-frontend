@@ -23,7 +23,6 @@ function App() {
         const loadInformation = async () => {
             if (await ConnectionComponent()) {
                 setIsConnected(true);
-            } else {
                 setLadder(await getLadder());
             }
             setIsLoading(false);
