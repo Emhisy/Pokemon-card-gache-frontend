@@ -5,7 +5,7 @@ export const ConnectionTemplate = () => {
 
     const handleSignUpClick = () => {
         window.location.href =
-            'https://discord.com/oauth2/authorize?client_id=1265107855753740368&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A3001%2Fdiscord%2Foauth&scope=identify+connections';
+            'https://discord.com/oauth2/authorize?client_id=1265107855753740368&response_type=code&redirect_uri=https%3A%2F%2Franni.quest%2Fapi%2Fdiscord%2Foauth&scope=identify+connections';
     };
 
     const handleConnectionClick = async (e) => {
