@@ -1,4 +1,4 @@
-import { backendurl } from '../util/backend_url';
+import { backendurl } from '../util/backend_url.js';
 
 export async function getDataFromBackend(
     url,
@@ -30,7 +30,8 @@ export async function getDataFromBackend(
                     `Error url: ${url} Response status: ${response.status}`
                 );
                 // stop loading
-                return await response;
+                reject();
+                return response;
             } else {
                 let data = await response.json();
                 // stop loading

@@ -8,10 +8,10 @@ export const ConnectionTemplate = () => {
             'https://discord.com/oauth2/authorize?client_id=1265107855753740368&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A3001%2Fdiscord%2Foauth&scope=identify+connections';
     };
 
-    const handleConnectionClick = (e) => {
+    const handleConnectionClick = async (e) => {
         e.preventDefault();
         const token = document.getElementById('token').value;
-        ConnectionComponent(token);
+        await ConnectionComponent(token);
         window.location.reload();
     };
 

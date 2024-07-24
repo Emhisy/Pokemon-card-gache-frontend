@@ -11,20 +11,26 @@ export async function ConnectionComponent(sessionId) {
 
         localStorage.setItem('SessionId', value);
 
-        const response = await getDataFromBackend(
-            '/login',
-            { sessionId },
-            'POST',
-            true
-        );
-        if (!response?.discordId && !response?.pseudo) {
+        try {
+            const response = await getDataFromBackend(
+                '/login',
+                { sessionId },
+                'POST',
+                true
+            );
+
+            if (!response?.discordId && !response?.pseudo) {
+                localStorage.removeItem('SessionId');
+                return false;
+            }
+
+            localStorage.setItem('pseudo', await response?.pseudo);
+            localStorage.setItem('lastTimePull', await response?.lastTimePull);
+            return true;
+        } catch {
             localStorage.removeItem('SessionId');
             return false;
         }
-
-        localStorage.setItem('pseudo', await response?.pseudo);
-        localStorage.setItem('lastTimePull', await response?.lastTimePull);
-        return true;
     };
 
     sessionId = sessionId ?? localStorage.getItem('SessionId') ?? '';
