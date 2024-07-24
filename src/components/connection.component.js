@@ -5,7 +5,7 @@ export async function ConnectionComponent(sessionId) {
         value =
             value ?? document.getElementById('sessionId')?.textContent ?? '';
         if (!value) {
-            localStorage.removeItem('SessionId');
+            localStorage.clear();
             return false;
         }
 
@@ -20,7 +20,7 @@ export async function ConnectionComponent(sessionId) {
             );
 
             if (!response?.discordId && !response?.pseudo) {
-                localStorage.removeItem('SessionId');
+                localStorage.clear();
                 return false;
             }
 
@@ -28,7 +28,7 @@ export async function ConnectionComponent(sessionId) {
             localStorage.setItem('lastTimePull', await response?.lastTimePull);
             return true;
         } catch {
-            localStorage.removeItem('SessionId');
+            localStorage.clear();
             return false;
         }
     };
