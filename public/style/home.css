@@ -23,6 +23,10 @@ body {
     src: url('/font/SpaceMono-Regular.ttf');
 }
 
+.font-space-mono {
+    font-family: 'Space Mono';
+}
+
 #clock {
     font-size: 110px;
     line-height: 100px;
