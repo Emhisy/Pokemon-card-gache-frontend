@@ -5,6 +5,7 @@ export async function ConnectionComponent(sessionId) {
         value =
             value ?? document.getElementById('sessionId')?.textContent ?? '';
         if (!value) {
+            localStorage.removeItem('SessionId');
             return false;
         }
 
@@ -17,6 +18,7 @@ export async function ConnectionComponent(sessionId) {
             true
         );
         if (!response?.discordId && !response?.pseudo) {
+            localStorage.removeItem('SessionId');
             return false;
         }
 
