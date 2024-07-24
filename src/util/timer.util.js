@@ -22,7 +22,11 @@ const Timer = ({ endTimestamp }) => {
 
     useEffect(() => {
         const timer = setInterval(() => {
-            setTimeLeft(calculateTimeLeft());
+            const timeLeft = calculateTimeLeft();
+            if (timeLeft.M === 0 && timeLeft.S === 0 && timeLeft.H === 0) {
+                window.location.reload();
+            }
+            setTimeLeft(timeLeft);
         }, 1000);
 
         setCategoryClasses({
