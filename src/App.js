@@ -11,8 +11,9 @@ function App() {
     const [results, setResults] = useState([]);
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const pullTimer = 60 * 5;
     const isTooSoon =
-        14400 >=
+        pullTimer >=
         Math.floor(Date.now() / 1000) - localStorage.getItem('lastTimePull');
 
     useEffect(() => {
@@ -57,7 +58,7 @@ function App() {
         return (
             <Timer
                 endTimestamp={
-                    parseInt(localStorage.getItem('lastTimePull')) + 60 * 5
+                    parseInt(localStorage.getItem('lastTimePull')) + pullTimer
                 }
             />
         );
