@@ -22,7 +22,7 @@ const LadderComponent = ({ results }) => {
     };
     return (
         <>
-            <div className="mb-5 text-center text-lg font-semibold">
+            <div className="mx-auto mb-5 py-2 px-6 text-center text-3xl font-semibold bg-white  text-gray-800 rounded border-b-2 border-green-500 w-fit font-space-mono max-w-max sm:mx-4 md:mx-6 lg:mx-8">
                 20 dernières cartes tirer avec une rareté au dessus de holo
             </div>
             <div className="flex justify-center items-center min-h-screen p-4 ">

@@ -39,6 +39,7 @@ const TimerComponent = ({ endTimestamp }) => {
 
         return () => clearInterval(timer);
     }, [endTimestamp]);
+
     const padWithZero = (number) => {
         return number.toString().padStart(2, '0');
     };
@@ -46,10 +47,10 @@ const TimerComponent = ({ endTimestamp }) => {
     const timerComponents = Object.keys(timeLeft).map((interval) => (
         <div
             key={interval}
-            className={`flex flex-col items-center p-4 m-4 w-64 h-64 rounded-lg justify-center ${categoryClasses[interval]}`}
+            className={`flex flex-col items-center p-2 sm:p-4 m-2 sm:m-4 w-24 h-24 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-lg justify-center ${categoryClasses[interval]}`}
         >
             <div className="overlay relative w-full h-full flex items-center justify-center">
-                <span className="text-8xl font-bold">
+                <span className="text-4xl sm:text-6xl md:text-8xl font-bold">
                     {padWithZero(timeLeft[interval])}
                 </span>
             </div>
@@ -61,7 +62,7 @@ const TimerComponent = ({ endTimestamp }) => {
             id="clock"
             className="flex items-center justify-center min-h-screen"
         >
-            <div className="flex justify-center">
+            <div className="flex flex-wrap justify-center">
                 {timerComponents.length ? (
                     timerComponents
                 ) : (
