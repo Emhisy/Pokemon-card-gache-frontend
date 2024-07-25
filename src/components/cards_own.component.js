@@ -13,6 +13,7 @@ export const CardOwnedComponent = () => {
         setResults((prevResults) => [...prevResults, ...newResults]);
         setIsLoading(false);
     }, [offset]);
+
     useEffect(() => {
         fetchData();
     }, [fetchData]);
@@ -23,27 +24,26 @@ export const CardOwnedComponent = () => {
             const threshold = document.body.scrollHeight * 0.75;
 
             if (scrollPosition >= threshold && !isLoading) {
-                setOffset((prevOffset) => prevOffset + 1);
-                setOffset(offset + 20);
+                // Ensure we only update offset if loading is not in progress
+                setOffset((prevOffset) => prevOffset + 20);
             }
         };
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [isLoading, offset]);
+    }, [isLoading]);
 
+    // Format results for rendering
     const formatResults = (results) => {
-        return results.map((result, index) => {
-            return (
-                <div className="m-12 " key={index}>
-                    <CardComponent
-                        imageUrl={result.image}
-                        CardRarity={result.rarity}
-                        flipped={false}
-                    />
-                </div>
-            );
-        });
+        return results.map((result, index) => (
+            <div className="m-12 " key={index}>
+                <CardComponent
+                    imageUrl={result.image}
+                    CardRarity={result.rarity}
+                    flipped={false}
+                />
+            </div>
+        ));
     };
 
     return (
