@@ -52,9 +52,6 @@ export const CardOwnedComponent = () => {
                 <div className="flex flex-wrap gap-6 justify-center mt-10">
                     {formatResults(results)}
                 </div>
-                {isLoading && (
-                    <div className="text-center mt-4">Loading...</div>
-                )}
             </div>
         </>
     );

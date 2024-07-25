@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isMobile } from 'react-device-detect';
 
 export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
     // const [fromCenter, setFromCenter] = useState(0);
@@ -79,17 +80,19 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
         }, 1000);
     };
 
-    const [isFlipped, setIsFlipped] = useState(flipped);
+    const [isFlipped, setIsFlipped] = useState(isMobile ? false : flipped);
 
     const [isClicked, setIsClicked] = useState(false);
 
     const handleCardHover = (e) => {
-        if (isFlipped) {
+        if (isFlipped && !isMobile) {
             setIsFlipped(false);
         }
     };
     const handleCardClick = () => {
-        setIsClicked(!isClicked);
+        if (!isMobile) {
+            setIsClicked(!isClicked);
+        }
     };
 
     return (
