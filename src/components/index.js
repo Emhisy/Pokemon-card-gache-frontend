@@ -7,3 +7,4 @@ export { MainComponent } from './main.component';
 export { PreInvocationComponent } from './pre_invocation.component';
 export { ResultInvocationComponent } from './result_invocation.component';
 export { TimerComponent } from './timer.util';
+export { HeaderMobileComponent } from './header.mobile.component';
