@@ -118,7 +118,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
                     }  relative rounded-xl`}
                     style={{
                         width: isClicked ? '' : 300,
-                        transform: isClicked ? 'scale(1.1)' : 'scale(1)',
+                        transform: isClicked ? 'scale(1.1)' : '',
                         transition:
                             'transform 0.5s ease, width 0.5s ease, height 0.5s ease',
                     }}
