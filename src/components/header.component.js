@@ -67,7 +67,7 @@ export const HeaderComponent = ({ setHeader }) => {
                             <li>
                                 <div
                                     className="block py-2 pr-4 pl-3 text-gray-700 rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white hover:cursor-pointer"
-                                    onClick={() => setHeader('main')}
+                                    onClick={() => window.location.reload()}
                                 >
                                     Home
                                 </div>
