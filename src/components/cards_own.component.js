@@ -5,7 +5,7 @@ import { getMyCards } from '../util';
 export const CardOwnedComponent = () => {
     const [results, setResults] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
-    const [offset, setOffset] = useState(false);
+    const [offset, setOffset] = useState(0);
 
     const fetchData = useCallback(async () => {
         setIsLoading(true);
