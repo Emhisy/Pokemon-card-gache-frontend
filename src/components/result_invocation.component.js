@@ -2,6 +2,7 @@ import { CardComponent } from './';
 
 export const ResultInvocationComponent = ({ results }) => {
     const formatResults = (data) => {
+        data = data.sort(() => Math.random() - 0.5);
         return data.map((card, index) => (
             <div className="m-12 " key={index}>
                 <CardComponent
