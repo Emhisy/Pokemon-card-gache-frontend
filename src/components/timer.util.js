@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const Timer = ({ endTimestamp }) => {
+const TimerComponent = ({ endTimestamp }) => {
     const calculateTimeLeft = () => {
         const difference = endTimestamp - Math.floor(Date.now() / 1000);
         let timeLeft = {};
@@ -72,4 +72,4 @@ const Timer = ({ endTimestamp }) => {
     );
 };
 
-export default Timer;
+export { TimerComponent };

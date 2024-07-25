@@ -4,6 +4,8 @@ import './App.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+// const router = createB
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     // <React.StrictMode>

@@ -38,9 +38,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    z-index: 1;
 }
 
-.card[data-series='scarlet_purple'] .card__back__shine {
+.card[data-series='scarlet_purple'] .card_rarity_shine {
     position: absolute;
     top: 0;
     left: 0;
@@ -53,21 +54,22 @@
     content: '';
     position: absolute;
     inset: 0;
+    z-index: -1;
     opacity: 0.7;
 }
 
 .card[data-rarity='illustration_rare'][data-series='scarlet_purple']
-    .card__back__shine::before,
+    .card_rarity_shine::before,
 .card[data-rarity='illustration_rare'][data-series='scarlet_purple']
-    .card__back__shine::after,
+    .card_rarity_shine::after,
 .card[data-rarity='ultra_rare'][data-series='scarlet_purple']
-    .card__back__shine::before,
+    .card_rarity_shine::before,
 .card[data-rarity='ultra_rare'][data-series='scarlet_purple']
-    .card__back__shine::after,
+    .card_rarity_shine::after,
 .card[data-rarity='hyper_rare'][data-series='scarlet_purple']
-    .card__back__shine::before,
+    .card_rarity_shine::before,
 .card[data-rarity='hyper_rare'][data-series='scarlet_purple']
-    .card__back__shine::after {
+    .card_rarity_shine::after {
     --step: 5%;
     content: '';
     position: absolute;
@@ -93,14 +95,14 @@
     animation: rotation 5s linear infinite;
 }
 
-.card[data-series='scarlet_purple'] .card__back__shine::after {
+.card[data-series='scarlet_purple'] .card_rarity_shine::after {
     filter: blur(3.5rem);
 }
 
 .card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
-    .card__back__shine::before,
+    .card_rarity_shine::before,
 .card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
-    .card__back__shine::after {
+    .card_rarity_shine::after {
     --step: 5%;
     content: '';
     position: absolute;
@@ -128,9 +130,9 @@
     }
 }
 .card[data-rarity='double_rare'][data-series='scarlet_purple']
-    .card__back__shine::before,
+    .card_rarity_shine::before,
 .card[data-rarity='double_rare'][data-series='scarlet_purple']
-    .card__back__shine::after {
+    .card_rarity_shine::after {
     --step: 5%;
     content: '';
     position: absolute;

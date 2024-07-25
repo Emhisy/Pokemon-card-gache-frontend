@@ -1,4 +1,4 @@
-import { backendurl } from '../util/backend_url.js';
+import { backendurl } from './backend_url.js';
 
 export async function getDataFromBackend(
     url,
@@ -9,6 +9,7 @@ export async function getDataFromBackend(
     return new Promise(async (resolve, reject) => {
         try {
             // if(showProcess)
+            let query = '';
             let headers = new Headers();
             headers.append('Content-Type', 'application/json');
             headers.append('sessionid', localStorage.getItem('SessionId'));
@@ -21,9 +22,11 @@ export async function getDataFromBackend(
 
             if (method === 'POST') {
                 data = { ...data, body: JSON.stringify(postData) };
+            } else if (method === 'GET') {
+                query = new URLSearchParams(postData).toString();
             }
 
-            const response = await fetch(backendurl + url, data);
+            const response = await fetch(`${backendurl}${url}?${query}`, data);
 
             if (response.status >= 400 && response.status < 600) {
                 console.log(

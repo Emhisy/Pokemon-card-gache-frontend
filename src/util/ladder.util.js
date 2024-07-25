@@ -1,6 +1,8 @@
-import { getDataFromBackend } from '../components/backend_call.component';
+import { getDataFromBackend } from './';
 
-export const getLadder = async () => {
+const getLadder = async () => {
     const response = await getDataFromBackend('/ladder', {}, 'GET', true);
     return await response;
 };
+
+export { getLadder };

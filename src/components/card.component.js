@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function CardComponent({ imageUrl, CardRarity }) {
+export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
     // const [fromCenter, setFromCenter] = useState(0);
     const [fromTop, setFromTop] = useState(0);
     const [fromLeft, setFromLeft] = useState(0);
@@ -79,14 +79,26 @@ export default function CardComponent({ imageUrl, CardRarity }) {
         }, 1000);
     };
 
-    const [isFlipped, setIsFlipped] = useState(true);
-    const handleCardClick = (e) => {
-        setIsFlipped(!isFlipped);
+    const [isFlipped, setIsFlipped] = useState(flipped);
+
+    const [isClicked, setIsClicked] = useState(false);
+
+    const handleCardHover = (e) => {
+        if (isFlipped) {
+            setIsFlipped(false);
+        }
+    };
+    const handleCardClick = () => {
+        setIsClicked(!isClicked);
     };
 
     return (
         <div
-            className="centered"
+            className={` ${
+                isClicked
+                    ? 'fixed inset-0 flex items-center justify-center z-50'
+                    : ''
+            }`}
             style={{
                 '--x': x,
                 '--y': y,
@@ -101,14 +113,17 @@ export default function CardComponent({ imageUrl, CardRarity }) {
         >
             <div className="card__3d">
                 <div
-                    onClick={handleCardClick}
                     className={`card card__rotate relative x ${
                         isFlipped ? 'card__flip__rotate' : ''
                     }  relative rounded-xl`}
                     style={{
-                        width: 300,
-                        height: '417 !important',
+                        width: isClicked ? '' : 300,
+                        transform: isClicked ? 'scale(1.1)' : 'scale(1)',
+                        transition:
+                            'transform 0.5s ease, width 0.5s ease, height 0.5s ease',
                     }}
+                    onClick={handleCardClick}
+                    onMouseEnter={handleCardHover}
                     onMouseMove={onMouseMove}
                     onMouseLeave={onMouseLeave}
                     data-rarity={CardRarity}
@@ -118,22 +133,9 @@ export default function CardComponent({ imageUrl, CardRarity }) {
                         <div className="card__image">
                             <img src={imageUrl} alt="front" />
                         </div>
-                        <div
-                            className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
-                            style={
-                                {
-                                    // opacity: fromCenter ?? 0,
-                                }
-                            }
-                        ></div>
-                        <div
-                            className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"
-                            style={
-                                {
-                                    // opacity: fromCenter ?? 0,
-                                }
-                            }
-                        ></div>
+                        <div className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>
+                        <div className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>
+                        <div className="card_rarity_shine absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>
                     </div>
 
                     <div className="card__back__rotate absolute top-0 left-0 w-full h-full">

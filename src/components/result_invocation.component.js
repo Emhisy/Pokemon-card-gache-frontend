@@ -1,19 +1,17 @@
-import CardComponent from './card.component';
+import { CardComponent } from './';
 
-export default function ResultInvocationComponent(results) {
-    const formatResults = (results) => {
-        return results.map((result, index) => {
-            console.log(result);
-            return (
-                <div className="m-12 " key={index}>
-                    <CardComponent
-                        imageUrl={result.images.large}
-                        CardRarity={result.rarity}
-                    />
-                </div>
-            );
-        });
+export const ResultInvocationComponent = ({ results }) => {
+    const formatResults = (data) => {
+        return data.map((card, index) => (
+            <div className="m-12 " key={index}>
+                <CardComponent
+                    imageUrl={card.images.large}
+                    CardRarity={card.rarity}
+                />
+            </div>
+        ));
     };
+
     const handleBackClick = () => {
         window.location.reload();
     };
@@ -34,4 +32,4 @@ export default function ResultInvocationComponent(results) {
             </button>
         </>
     );
-}
+};

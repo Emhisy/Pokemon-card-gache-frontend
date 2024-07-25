@@ -1,6 +1,6 @@
-import CardComponent from './card.component';
+import { CardComponent } from './';
 
-export const Ladder = ({ results }) => {
+const LadderComponent = ({ results }) => {
     const formatResults = (results) => {
         return results.map((result, index) => {
             return (
@@ -14,6 +14,7 @@ export const Ladder = ({ results }) => {
                     <CardComponent
                         imageUrl={result.image}
                         CardRarity={result.rarity}
+                        flipped={false}
                     />
                 </div>
             );
@@ -32,3 +33,4 @@ export const Ladder = ({ results }) => {
         </>
     );
 };
+export { LadderComponent };
