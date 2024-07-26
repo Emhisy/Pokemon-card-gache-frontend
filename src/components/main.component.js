@@ -10,8 +10,7 @@ import { useState } from 'react';
 
 export const MainComponent = ({ isConnected }) => {
     const pullTimer = 60 * 30;
-    const lastTimePull =
-        parseInt(localStorage.getItem('lastTimePull'), 10) ?? 0;
+    const lastTimePull = parseInt(localStorage.getItem('lastTimePull'), 10);
     const isTooSoon = pullTimer >= Math.floor(Date.now() / 1000) - lastTimePull;
     const [results, setResults] = useState([]);
     const [ladder, setLadder] = useState([]);
@@ -30,6 +29,8 @@ export const MainComponent = ({ isConnected }) => {
         setIsLoading(true);
         setResults(await drawCardUtil());
         setIsLoading(false);
+
+        // localStorage.setItem('lastTimePull', Math.floor(Date.now() / 1000));
     };
 
     if (isTooSoon) {

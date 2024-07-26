@@ -51,7 +51,6 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
         setRY(rY + 'deg');
         setBgX(bgX);
         setBgY(bgY);
-        // console.log(X, Y, rX, rY, bgX, bgY);
 
         const centerX = box.width / 2;
         const centerY = box.height / 2;

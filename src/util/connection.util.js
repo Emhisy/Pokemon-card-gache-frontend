@@ -26,6 +26,10 @@ export const getConnect = async (sessionId) => {
 
             localStorage.setItem('pseudo', await response?.pseudo);
             localStorage.setItem('lastTimePull', await response?.lastTimePull);
+            localStorage.setItem(
+                'lastTimeSummon',
+                await response?.lastTimeSummon
+            );
             return true;
         } catch {
             localStorage.clear();

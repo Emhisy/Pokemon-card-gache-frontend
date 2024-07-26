@@ -22,7 +22,6 @@ export const MovingPokemonComponent = ({ pokemon }) => {
             ? pokemon.sprite
             : pokemon.image;
 
-    console.log(img, JSON.parse(localStorage.getItem('sprite')) ?? true);
     const refDiv = useRef(null);
     const [position, setPosition] = useState([
         window.innerHeight / 2 - 25,
