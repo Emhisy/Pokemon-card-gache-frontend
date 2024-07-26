@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { CardComponent } from './';
-import { getMyCards } from '../util';
+import { getCardsOwnUtil } from '../util';
 
 export const CardOwnedComponent = () => {
     const [results, setResults] = useState([]);
@@ -9,7 +9,7 @@ export const CardOwnedComponent = () => {
 
     const fetchData = useCallback(async () => {
         setIsLoading(true);
-        const newResults = await getMyCards(offset);
+        const newResults = await getCardsOwnUtil(offset);
         setResults((prevResults) => [...prevResults, ...newResults]);
         setIsLoading(false);
     }, [offset]);

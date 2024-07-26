@@ -1,4 +1,4 @@
-export const PreInvocationComponent = ({ onClick }) => {
+export const SummonPokemonButtonComponent = ({ onClick }) => {
     return (
         <div className="flex flex-col justify-center items-center h-80">
             <button

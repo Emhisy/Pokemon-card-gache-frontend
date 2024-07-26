@@ -1,6 +1,6 @@
-import { CardComponent } from './';
+import { CardComponent } from '.';
 
-export const ResultInvocationComponent = ({ results }) => {
+export const DrawResultComponent = ({ results }) => {
     const formatResults = (data) => {
         data = data.sort(() => Math.random() - 0.5);
         return data.map((card, index) => (

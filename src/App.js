@@ -1,14 +1,19 @@
 import './App.css';
 import { useEffect, useState } from 'react';
 import {
+    MovingPokemonComponent,
     CardOwnedComponent,
     ConnectionComponent,
     HeaderComponent,
     MainComponent,
+    VideoPlayer,
+    PokemonComponent,
 } from './components';
 import { getConnect } from './util';
+import { getPokemonUtil } from './util';
 
 function App() {
+    const [pokemon, setPokemon] = useState({});
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [header, setHeader] = useState('main');
@@ -16,6 +21,7 @@ function App() {
     useEffect(() => {
         const loadInformation = async () => {
             setIsConnected(await getConnect());
+            setPokemon(await getPokemonUtil());
             setIsLoading(false);
         };
         loadInformation();
@@ -37,6 +43,12 @@ function App() {
                     setIsLoading={isConnected}
                     isConnected={isConnected}
                 />
+                {Object.keys(pokemon).length &&
+                (JSON.parse(localStorage.getItem('walking')) ?? true) ? (
+                    <MovingPokemonComponent pokemon={pokemon} />
+                ) : (
+                    ''
+                )}
             </>
         );
     if (header === 'my_cards')
@@ -44,6 +56,13 @@ function App() {
             <>
                 <HeaderComponent setHeader={setHeader} />
                 <CardOwnedComponent />
+            </>
+        );
+    if (header === 'my_pokemon')
+        return (
+            <>
+                <HeaderComponent setHeader={setHeader} />
+                <PokemonComponent isConnected={isConnected} pokemon={pokemon} />
             </>
         );
 }

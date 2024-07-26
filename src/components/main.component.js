@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { getLadder, getInvocation } from '../util/index';
+import { getLadder, drawCardUtil } from '../util/index';
 import {
     LadderComponent,
     TimerComponent,
-    PreInvocationComponent,
-    ResultInvocationComponent,
+    CardDrawButtonComponent,
+    DrawResultComponent,
 } from '../components/index';
 import { useState } from 'react';
 
@@ -27,7 +27,7 @@ export const MainComponent = ({ isConnected }) => {
 
     const handleInvocationClick = async () => {
         setIsLoading(true);
-        setResults(await getInvocation());
+        setResults(await drawCardUtil());
         setIsLoading(false);
     };
 
@@ -46,7 +46,7 @@ export const MainComponent = ({ isConnected }) => {
         return (
             <>
                 <div>
-                    <PreInvocationComponent onClick={handleInvocationClick} />
+                    <CardDrawButtonComponent onClick={handleInvocationClick} />
                 </div>
                 <div>
                     <LadderComponent results={ladder} />
@@ -57,6 +57,6 @@ export const MainComponent = ({ isConnected }) => {
         if (isLoading) {
             return <>loading</>;
         }
-        return <ResultInvocationComponent results={results} />;
+        return <DrawResultComponent results={results} />;
     }
 };
