@@ -20,10 +20,11 @@ function App() {
 
     useEffect(() => {
         const loadInformation = async () => {
-            setIsConnected(await getConnect());
+            const response = await getConnect();
+            setIsConnected(response);
             setIsLoading(false);
 
-            if (isConnected) {
+            if (response) {
                 setPokemon(await getPokemonUtil());
             }
         };
