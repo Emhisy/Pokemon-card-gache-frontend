@@ -31,7 +31,7 @@ export const MainComponent = ({ isConnected }) => {
         setIsLoading(true);
         setResults(await drawCardUtil());
         setIsLoading(false);
-        setHasSummoned(false);
+        setHasSummoned(true);
 
         // localStorage.setItem('lastTimePull', Math.floor(Date.now() / 1000));
     };
@@ -51,7 +51,13 @@ export const MainComponent = ({ isConnected }) => {
         return (
             <>
                 <div>
-                    <CardDrawButtonComponent onClick={handleInvocationClick} />
+                    {isLoading ? (
+                        ''
+                    ) : (
+                        <CardDrawButtonComponent
+                            onClick={handleInvocationClick}
+                        />
+                    )}
                 </div>
                 <div>
                     <LadderComponent results={ladder} />
