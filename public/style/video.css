@@ -1,0 +1,23 @@
+.video-container {
+    z-index: 100;
+    position: fixed; /* Covers the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: black; /* Black background */
+}
+
+.video-player {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100vh; /* Fit video to viewport height */
+    width: auto; /* Maintain aspect ratio */
+    transform: translateX(-50%); /* Center horizontally */
+}
+
+.font-space-mono {
+    font-family: 'Space Mono';
+}

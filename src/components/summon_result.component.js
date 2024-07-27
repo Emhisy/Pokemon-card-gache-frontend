@@ -8,7 +8,10 @@ export const SummonResultComponent = ({ pokemonSummoned }) => {
     };
     return (
         <>
-            <SummonAnimationComponent />
+            <SummonAnimationComponent
+                status={pokemonSummoned.status}
+                isShiny={pokemonSummoned.isShiny}
+            />
             <div className="flex flex-col items-center justify-center p-6 min-h-screen">
                 <div className="mb-8 text-2xl font-bold text-gray-800">
                     {pokemonSummoned.name}

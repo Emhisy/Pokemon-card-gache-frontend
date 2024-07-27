@@ -39,21 +39,3 @@
         transform: rotate(360deg);
     }
 }
-
-.card__rotate {
-    transform-style: preserve-3d;
-    transition: all 0.8s ease;
-}
-
-.card__front__rotate {
-    backface-visibility: hidden;
-}
-
-.card__back__rotate {
-    backface-visibility: hidden;
-    transform: rotateY(180deg);
-}
-
-.card__flip__rotate {
-    transform: rotateY(180deg);
-}

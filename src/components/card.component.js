@@ -30,53 +30,11 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
     };
 
     const onMouseMove = (e) => {
-        const card = e.currentTarget;
-        const box = card.getBoundingClientRect();
-        const w = card.clientWidth;
-        const h = card.clientHeight;
-        let fromTop = e.clientY - box.top;
-        let fromLeft = e.clientX - box.left;
-        let X = fromLeft / w;
-        let Y = fromTop / h;
-        let rX = -(X - 0.5) * 26;
-        let rY = (Y - 0.5) * 26;
-        let bgX = 40 + 20 * X;
-        let bgY = 40 + 20 * Y;
-
-        setFromLeft(fromLeft);
-        setFromTop(fromTop);
-        setX(X);
-        setY(Y);
-        setRX(rX + 'deg');
-        setRY(rY + 'deg');
-        setBgX(bgX);
-        setBgY(bgY);
-
-        const centerX = box.width / 2;
-        const centerY = box.height / 2;
-        setPointerFromCenter(
-            (
-                (Math.abs(centerX - fromLeft) / centerX +
-                    Math.abs(centerY - fromTop) / centerY) /
-                2
-            ).toFixed(2)
-        );
         setTransition('');
     };
 
     const onMouseLeave = () => {
-        setTimeout(() => {
-            setFromLeft(0);
-            setFromTop(0);
-            setX('0%');
-            setY('0%');
-            setRX('0deg');
-            setRY('0deg');
-            setBgX('0%');
-            setBgY('0%');
-            setPointerFromCenter('0');
-            setTransition('transform 0.4s ease-out');
-        }, 1000);
+        setTimeout(() => {}, 1000);
     };
 
     const [isFlipped, setIsFlipped] = useState(isMobile ? false : flipped);
@@ -88,6 +46,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
             setIsFlipped(false);
         }
     };
+
     const handleCardClick = () => {
         if (!isMobile) {
             setIsClicked(!isClicked);
@@ -96,7 +55,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
 
     return (
         <div
-            className={` ${
+            className={`card  ${
                 isClicked
                     ? 'fixed inset-0 flex items-center justify-center z-50'
                     : ''
@@ -112,12 +71,14 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
                 '--pointer-from-left': fromLeft,
                 '--pointer-from-center': pointerFromCenter,
             }}
+            data-rarity={CardRarity}
+            data-series="scarlet_purple"
         >
-            <div className="card__3d">
+            <div className="">
                 <div
-                    className={`card card__rotate relative x ${
+                    className={`card__rotate relative rounded-xl ${
                         isFlipped ? 'card__flip__rotate' : ''
-                    }  relative rounded-xl`}
+                    }  `}
                     style={{
                         width: isClicked ? '' : 300,
                         transform: isClicked ? 'scale(0.8)' : '',
@@ -128,8 +89,6 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
                     onMouseEnter={handleCardHover}
                     onMouseMove={onMouseMove}
                     onMouseLeave={onMouseLeave}
-                    data-rarity={CardRarity}
-                    data-series="scarlet_purple"
                 >
                     <div className="card__front__rotate">
                         <div className="card__image">

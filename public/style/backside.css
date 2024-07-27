@@ -1,36 +1,10 @@
-@property --gradiant-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes rotation {
+@keyframes gradientShift {
     0% {
-        --gradiant-angle: 0deg;
+        background-position: 0 0;
     }
     100% {
-        --gradiant-angle: 360deg;
+        background-position: 200% 0;
     }
-}
-
-@keyframes gradient {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-:root {
-    --bs--clr-1: #d5f32e;
-    --bs--clr-2: #11d1e2;
-    --bs--clr-3: #ce6c11;
-    --bs--clr-4: #52e245;
-    --bs--clr-5: #637c54;
 }
 
 .card .card__back__rotate {
@@ -50,10 +24,10 @@
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: 16px; /* Adjust the radius to match the card's */
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); /* Glowing effect */
-    pointer-events: none; /* Ensure it doesn't interfere with card interactions */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
     content: '';
     position: absolute;
     inset: 0;
@@ -78,32 +52,28 @@
     inset: -0.5rem;
     border-radius: inherit;
     background: linear-gradient(
-        to right,
-        #bf953f,
-        #fcf6ba,
-        #b38728,
-        #fbf5b7,
-        #aa771c
+        45deg,
+        #f5c76b,
+        #fcf6ba 16%,
+        #f5c76b 21%,
+        #fcf6ba 24%,
+        #aa771c 27%,
+        #f5c76b 36%,
+        #fcf6ba 45%,
+        #fcf6ba 60%,
+        #aa771c 72%,
+        #fcf6ba 80%,
+        #f5c76b 84%,
+        #f5c76b
     );
     background-size: 400%;
     animation: gradientShift 20s linear infinite;
 }
 
 .card[data-series='scarlet_purple'] .card_rarity_shine::after {
-    filter: blur(5rem);
+    filter: blur(1.5rem);
 }
 
-@keyframes gradientShift {
-    0% {
-        background-position: 0 0;
-    }
-    50% {
-        background-position: 400% 0;
-    }
-    100% {
-        background-position: 0 0;
-    }
-}
 .card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
     .card_rarity_shine::before,
 .card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
@@ -131,14 +101,6 @@
     animation: gradientShift 20s linear infinite;
 }
 
-@keyframes gradient {
-    0% {
-        background-position: 50% 0%;
-    }
-    100% {
-        background-position: 50% 100%;
-    }
-}
 .card[data-rarity='double_rare'][data-series='scarlet_purple']
     .card_rarity_shine::before,
 .card[data-rarity='double_rare'][data-series='scarlet_purple']
@@ -158,7 +120,7 @@
         #dedede 36%,
         #ffffff 45%,
         #ffffff 60%,
-        #dedede 72%,
+        #454545 72%,
         #ffffff 80%,
         #dedede 84%,
         #a1a1a1

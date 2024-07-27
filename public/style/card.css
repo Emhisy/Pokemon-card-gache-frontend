@@ -1,14 +1,17 @@
 /* .card {
-    background: transparent;
-    width: 383px;
-    height: 534px;
-    box-sizing: border-box;
-    position: relative;
-
+    --grain: url('/img/grain.webp');
     --glitter: url('/img/glitter.png');
-    --foil: url('/img/trainerbg.png');
+    --glittersize: 25%;
 
-    --card-glow: hsl(175, 100%, 90%);
+    --space: 5%;
+    --angle: 133deg;
+    --imgsize: cover;
+
+    --red: #f80e35;
+    --yellow: #eedf10;
+    --green: #21e985;
+    --blue: #0dbde9;
+    --violet: #c929f1;
 
     --clip: inset(9.85% 8% 52.85% 8%);
     --clip-invert: polygon(
@@ -57,41 +60,39 @@
     --clip-borders: inset(2.8% 4% round 2.55% / 1.5%);
 } */
 
-.card.water {
-    --card-glow: hsl(192, 97%, 60%);
-}
-.card.fire {
-    --card-glow: hsl(9, 81%, 59%);
-}
-.card.grass {
-    --card-glow: hsl(96, 81%, 65%);
-}
-.card.lightning {
-    --card-glow: hsl(54, 87%, 63%);
-}
-.card.psychic {
-    --card-glow: hsl(281, 62%, 58%);
-}
-.card.fighting {
-    --card-glow: rgb(145, 90, 39);
-}
-.card.darkness {
-    --card-glow: hsl(189, 77%, 27%);
-}
-.card.metal {
-    --card-glow: hsl(184, 20%, 70%);
-}
-.card.dragon {
-    --card-glow: hsl(51, 60%, 35%);
-}
-.card.fairy {
-    --card-glow: hsl(323, 100%, 89%);
+/* .card__shine,
+.card__glare {
+    will-change: transform, opacity, background-image, background-size,
+        background-position, background-blend-mode, filter;
+} */
+
+/*********************** 
+    CARD ROTATION 
+***********************/
+
+.card__rotate {
+    transform-style: preserve-3d;
+    transition: all 0.8s ease;
 }
 
-.card__wrapper {
-    perspective: 600px;
-    position: absolute;
-    inset: 0;
+.card__front__rotate {
+    backface-visibility: hidden;
+}
+
+.card__back__rotate {
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
+}
+
+.card__flip__rotate {
+    transform: rotateY(180deg);
+}
+
+/*********************** 
+    CARD 3D EFFECT 
+***********************/
+
+/* .card__wrapper {
 }
 
 .card__3d {
@@ -99,33 +100,4 @@
     width: fit-content;
     inset: 0;
     clip-path: inset(0 0 0 0 round 25px);
-}
-
-/* .card__image {
-    clip-path: inset(0 0 1px 0 round 25px);
-}
-
-.card__image img {
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-}
-
-.card__layer2,
-.card__layer1 {
-    will-change: transform, opacity, background-image, background-size,
-        background-position, background-blend-mode, filter;
-}
-
-.card__layer1 {
-    transform: translateZ(1.41px);
-    overflow: hidden;
-    background-image: radial-gradient(
-        farthest-corner circle at var(--x) var(--y),
-        hsla(0, 0%, 100%, 0.8) 10%,
-        hsla(0, 0%, 100%, 0.65) 20%,
-        hsla(0, 0%, 0%, 0.5) 90%
-    );
-    opacity: var(--card-opacity);
-    mix-blend-mode: overlay;
 } */

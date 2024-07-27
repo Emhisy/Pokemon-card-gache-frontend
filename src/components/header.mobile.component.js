@@ -16,15 +16,7 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                     className="inline-flex flex-col items-center justify-center px-5 rounded-s-full hover:bg-gray-50 dark:hover:bg-gray-800 group"
                     onClick={() => setHeader('my_cards')}
                 >
-                    {/* <svg
-                        className="w-5 h-5 mb-1 text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500"
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                    >
-                        <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
-                    </svg> */}
+                    {/* CARDS */}
                     <svg
                         viewBox="0 0 256 256"
                         xmlns="http://www.w3.org/2000/svg"
@@ -35,9 +27,9 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                             height="128"
                             rx="8"
                             stroke="#000"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="24"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="24"
                             width="160"
                             x="28"
                             y="84"
@@ -46,9 +38,9 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                             d="M64,44H220a8,8,0,0,1,8,8V176"
                             fill="none"
                             stroke="#000"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="24"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="24"
                         />
                     </svg>
                     <span className="sr-only">Cards</span>
@@ -58,9 +50,11 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                     role="tooltip"
                     className="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip dark:bg-gray-700"
                 >
-                    Home
+                    Cards
                     <div className="tooltip-arrow" data-popper-arrow></div>
                 </div>
+
+                {/* HOME */}
                 <div className="flex items-center justify-center">
                     <button
                         data-tooltip-target="tooltip-new"
@@ -88,6 +82,37 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                     Home
                     <div className="tooltip-arrow" data-popper-arrow></div>
                 </div>
+
+                {/* POKEMONS */}
+                <button
+                    data-tooltip-target="tooltip-profile"
+                    type="button"
+                    className="inline-flex flex-col items-center justify-center px-5 rounded-e-full hover:bg-gray-50 dark:hover:bg-gray-800 group"
+                    onClick={handleDisconnectClick}
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="#000000"
+                        width="40px"
+                        viewBox="0 0 512 512"
+                        data-name="Layer 1"
+                        id="Layer_1"
+                    >
+                        <title />
+                        <path d="M450.46,256.09C449.35,175.17,399.81,102.71,324,73.79,247.59,44.67,157.49,69,105.82,132.13,54.4,195,46.61,285.58,88.49,355.68c41.8,69.95,123.74,106,203.55,91.63,91-16.37,156.14-98.12,158.35-189.14A20.16,20.16,0,0,0,450.46,256.09ZM119.05,174.38C152.76,118,220.23,87,285,99.43c69.4,13.29,120.43,70.47,128.83,139H318.41c-8.26-27.36-32-48-62.62-48-29.65,0-55.15,20.65-63.11,48H97.74A158,158,0,0,1,119.05,174.38ZM286.13,256.1c-2,38.75-60.67,39.4-60.67,0S284.17,217.33,286.13,256.1Zm24,149.79C246.85,428.58,175,408.74,132.3,356.82a157.53,157.53,0,0,1-34.57-83H192.6c7.91,27.39,33.7,48,63.19,48,30.67,0,54.36-20.68,62.62-48h95.45C406.61,333,367.54,385.32,310.14,405.89Z" />
+                    </svg>
+                    <span className="sr-only">Pokemon</span>
+                </button>
+                <div
+                    id="tooltip-profile"
+                    role="tooltip"
+                    className="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip dark:bg-gray-700"
+                >
+                    Pokemon
+                    <div className="tooltip-arrow" data-popper-arrow></div>
+                </div>
+
+                {/* LOG OUT */}
                 <button
                     data-tooltip-target="tooltip-profile"
                     type="button"
@@ -106,10 +131,10 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                         <defs />
                         <g
                             fill="none"
-                            fill-rule="evenodd"
+                            fillRule="evenodd"
                             id="Page-1"
                             stroke="none"
-                            stroke-width="1"
+                            strokeWidth="1"
                         >
                             <g
                                 fill="#000000"
@@ -135,11 +160,9 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                     role="tooltip"
                     className="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip dark:bg-gray-700"
                 >
-                    Profile
+                    Log out
                     <div className="tooltip-arrow" data-popper-arrow></div>
                 </div>
-
-                <div></div>
             </div>
         </div>
     );
