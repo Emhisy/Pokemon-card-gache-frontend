@@ -5,6 +5,7 @@ import {
     TimerComponent,
     CardDrawButtonComponent,
     DrawResultComponent,
+    LoadingComponent,
 } from '../components/index';
 import { useState } from 'react';
 
@@ -64,7 +65,7 @@ export const MainComponent = ({ isConnected }) => {
         );
     } else {
         if (isLoading) {
-            return <>loading</>;
+            return <LoadingComponent />;
         }
         return <DrawResultComponent results={results} />;
     }

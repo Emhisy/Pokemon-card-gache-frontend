@@ -8,6 +8,7 @@ import {
     MainComponent,
     VideoPlayer,
     PokemonComponent,
+    LoadingComponent,
 } from './components';
 import { getConnect } from './util';
 import { getPokemonUtil } from './util';
@@ -32,7 +33,7 @@ function App() {
     }, []);
 
     if (isLoading) {
-        return <>loading</>;
+        return <LoadingComponent />;
     }
 
     if (!isConnected) {
