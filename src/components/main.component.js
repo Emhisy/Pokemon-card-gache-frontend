@@ -27,16 +27,14 @@ export const MainComponent = ({ isConnected }) => {
     }, [isConnected]);
 
     const handleInvocationClick = async () => {
-        setHasSummoned(true);
         setIsLoading(true);
         setResults(await drawCardUtil());
         setIsLoading(false);
-        setHasSummoned(true);
 
         // localStorage.setItem('lastTimePull', Math.floor(Date.now() / 1000));
     };
 
-    if (isTooSoon || hasSummoned) {
+    if (isTooSoon) {
         return (
             <>
                 <TimerComponent endTimestamp={lastTimePull + pullTimer} />
