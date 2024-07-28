@@ -1476,7 +1476,7 @@ export const sv6Card = {
             },
         },
     ],
-    speciale_illustration_rare: [
+    special_illustration_rare: [
         {
             id: 'sv6-211',
             images: {

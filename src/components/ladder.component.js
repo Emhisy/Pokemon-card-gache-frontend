@@ -2,20 +2,16 @@ import { CardComponent } from './';
 
 const LadderComponent = ({ results }) => {
     const formatResults = (results) => {
-        return results.map((result, index) => {
+        return results.map((card, index) => {
             return (
                 <div className="m-12 " key={index}>
                     <div
                         className="mb-12 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500  shadow-md items-center font-space-mono"
                         id="username"
                     >
-                        {result.pseudo.substr(0, 15)}
+                        {card.pseudo.substr(0, 15)}
                     </div>
-                    <CardComponent
-                        imageUrl={result.image}
-                        CardRarity={result.rarity}
-                        flipped={false}
-                    />
+                    <CardComponent card={card} flipped={false} />
                 </div>
             );
         });

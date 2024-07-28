@@ -74,9 +74,9 @@
     filter: blur(1.5rem);
 }
 
-.card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
+.card[data-rarity='special_illustration_rare'][data-series='scarlet_purple']
     .card_rarity_shine::before,
-.card[data-rarity='speciale_illustration_rare'][data-series='scarlet_purple']
+.card[data-rarity='special_illustration_rare'][data-series='scarlet_purple']
     .card_rarity_shine::after {
     --step: 5%;
     content: '';

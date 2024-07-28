@@ -8,7 +8,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -19,7 +19,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -30,7 +30,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -41,7 +41,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -52,7 +52,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -63,7 +63,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -74,7 +74,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -85,7 +85,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -96,7 +96,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -107,7 +107,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
     ],
@@ -119,7 +119,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -129,7 +129,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -139,7 +139,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -149,7 +149,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -159,7 +159,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -169,7 +169,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -179,7 +179,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -189,7 +189,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -199,7 +199,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
         {
@@ -209,7 +209,7 @@ export const scarlet_violet = {
             double_rare: 0,
             illustration_rare: 25,
             ultra_rare: 25,
-            speciale_illustration_rare: 25,
+            special_illustration_rare: 25,
             hyper_rare: 25,
         },
     ],
@@ -222,7 +222,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -233,7 +233,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -244,7 +244,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -255,7 +255,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -266,7 +266,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -277,7 +277,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -288,7 +288,7 @@ export const scarlet_violet = {
             illustration_rare: 0,
             illustration_rare_chromatic: 0,
             ultra_rare: 0,
-            speciale_illustration_rare: 0,
+            special_illustration_rare: 0,
             hyper_rare: 0,
         },
         {
@@ -299,7 +299,7 @@ export const scarlet_violet = {
             illustration_rare: 0.56,
             illustration_rare_chromatic: 0.56,
             ultra_rare: 0.53,
-            speciale_illustration_rare: 0.37,
+            special_illustration_rare: 0.37,
             hyper_rare: 0.28,
         },
         {
@@ -310,7 +310,7 @@ export const scarlet_violet = {
             illustration_rare: 0.56,
             illustration_rare_chromatic: 0.56,
             ultra_rare: 0.53,
-            speciale_illustration_rare: 0.37,
+            special_illustration_rare: 0.37,
             hyper_rare: 0.28,
         },
         {
@@ -321,7 +321,7 @@ export const scarlet_violet = {
             illustration_rare: 0.56,
             illustration_rare_chromatic: 0.56,
             ultra_rare: 0.53,
-            speciale_illustration_rare: 0.37,
+            special_illustration_rare: 0.37,
             hyper_rare: 0.28,
         },
     ],

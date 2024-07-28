@@ -34,14 +34,10 @@ export const CardOwnedComponent = () => {
     }, [isLoading]);
 
     // Format results for rendering
-    const formatResults = (results) => {
-        return results.map((result, index) => (
+    const formatResults = (cards) => {
+        return cards.map((card, index) => (
             <div className="m-12 " key={index}>
-                <CardComponent
-                    imageUrl={result.image}
-                    CardRarity={result.rarity}
-                    flipped={false}
-                />
+                <CardComponent card={card} flipped={false} />
             </div>
         ));
     };

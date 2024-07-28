@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { isMobile } from 'react-device-detect';
 
-export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
+export function CardComponent({ card, flipped = true }) {
     // const [fromCenter, setFromCenter] = useState(0);
     const [fromTop, setFromTop] = useState(0);
     const [fromLeft, setFromLeft] = useState(0);
@@ -23,7 +23,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
         illustration_rare: 2,
         hyper_rare: 5,
         ultra_rare: 2,
-        speciale_illustration_rare: 2,
+        special_illustration_rare: 2,
         'radiant rare': 2,
         'rare holo cosmos': 4,
         'trainer gallery rare holo': 3,
@@ -71,7 +71,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
                 '--pointer-from-left': fromLeft,
                 '--pointer-from-center': pointerFromCenter,
             }}
-            data-rarity={CardRarity}
+            data-rarity={card.effect}
             data-series="scarlet_purple"
         >
             <div className="">
@@ -92,7 +92,7 @@ export function CardComponent({ imageUrl, CardRarity, flipped = true }) {
                 >
                     <div className="card__front__rotate">
                         <div className="card__image">
-                            <img src={imageUrl} alt="front" />
+                            <img src={card.image} alt="front" />
                         </div>
                         <div className="card__layer1 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>
                         <div className="card__layer2 absolute rounded-xl top-0 left-0 w-full h-full pointer-events-none"></div>

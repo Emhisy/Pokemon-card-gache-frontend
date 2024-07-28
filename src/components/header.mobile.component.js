@@ -88,7 +88,7 @@ export const HeaderMobileComponent = ({ setHeader }) => {
                     data-tooltip-target="tooltip-profile"
                     type="button"
                     className="inline-flex flex-col items-center justify-center px-5 rounded-e-full hover:bg-gray-50 dark:hover:bg-gray-800 group"
-                    onClick={handleDisconnectClick}
+                    onClick={() => setHeader('my_pokemon')}
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"

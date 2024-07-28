@@ -1,14 +1,11 @@
 import { CardComponent } from '.';
 
 export const DrawResultComponent = ({ results }) => {
-    const formatResults = (data) => {
-        data = data.sort(() => Math.random() - 0.5);
-        return data.map((card, index) => (
+    const formatResults = (cards) => {
+        cards = cards.sort(() => Math.random() - 0.5);
+        return cards.map((card, index) => (
             <div className="m-12 " key={index}>
-                <CardComponent
-                    imageUrl={card.images.large}
-                    CardRarity={card.rarity}
-                />
+                <CardComponent card={card} CardRarity={card.rarity} />
             </div>
         ));
     };
