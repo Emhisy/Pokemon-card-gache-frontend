@@ -71,9 +71,9 @@ export function CardComponent({ card, flipped = true }) {
                 '--pointer-from-left': fromLeft,
                 '--pointer-from-center': pointerFromCenter,
             }}
-            data-rarity={card.rarity}
+            data-rarity={card.rarityEffect}
             data-effect={card.effect}
-            data-series="scarlet_purple"
+            data-series={card.series}
         >
             <div className="">
                 <div

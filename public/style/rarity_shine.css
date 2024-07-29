@@ -18,7 +18,7 @@
     z-index: 1;
 }
 
-.card[data-series='scarlet_purple'] .card_rarity_shine {
+.card .card_rarity_shine {
     position: absolute;
     top: 0;
     left: 0;
@@ -34,17 +34,41 @@
     z-index: -1;
 }
 
-.card[data-rarity='illustration_rare'][data-series='scarlet_purple']
+.card[data-series='Scarlet & Violet'] .card_rarity_shine::after {
+    filter: blur(1.5rem);
+}
+
+.card[data-rarity='silver'][data-series='Scarlet & Violet']
     .card_rarity_shine::before,
-.card[data-rarity='illustration_rare'][data-series='scarlet_purple']
-    .card_rarity_shine::after,
-.card[data-rarity='ultra_rare'][data-series='scarlet_purple']
+.card[data-rarity='silver'][data-series='Scarlet & Violet']
+    .card_rarity_shine::after {
+    --step: 5%;
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: inherit;
+    background: linear-gradient(
+        45deg,
+        #dedede,
+        #ffffff 16%,
+        #dedede 21%,
+        #ffffff 24%,
+        #454545 27%,
+        #dedede 36%,
+        #ffffff 45%,
+        #ffffff 60%,
+        #454545 72%,
+        #ffffff 80%,
+        #dedede 84%,
+        #a1a1a1
+    );
+    background-size: 400%;
+    animation: gradientShift 20s linear infinite;
+}
+
+.card[data-rarity='gold'][data-series='Scarlet & Violet']
     .card_rarity_shine::before,
-.card[data-rarity='ultra_rare'][data-series='scarlet_purple']
-    .card_rarity_shine::after,
-.card[data-rarity='hyper_rare'][data-series='scarlet_purple']
-    .card_rarity_shine::before,
-.card[data-rarity='hyper_rare'][data-series='scarlet_purple']
+.card[data-rarity='gold'][data-series='Scarlet & Violet']
     .card_rarity_shine::after {
     --step: 5%;
     content: '';
@@ -70,13 +94,9 @@
     animation: gradientShift 20s linear infinite;
 }
 
-.card[data-series='scarlet_purple'] .card_rarity_shine::after {
-    filter: blur(1.5rem);
-}
-
-.card[data-rarity='special_illustration_rare'][data-series='scarlet_purple']
+.card[data-rarity='rainbow'][data-series='Scarlet & Violet']
     .card_rarity_shine::before,
-.card[data-rarity='special_illustration_rare'][data-series='scarlet_purple']
+.card[data-rarity='rainbow'][data-series='Scarlet & Violet']
     .card_rarity_shine::after {
     --step: 5%;
     content: '';
@@ -96,34 +116,6 @@
         #00ff00 80%,
         #ffff00 84%,
         #ff0000
-    );
-    background-size: 400%;
-    animation: gradientShift 20s linear infinite;
-}
-
-.card[data-rarity='double_rare'][data-series='scarlet_purple']
-    .card_rarity_shine::before,
-.card[data-rarity='double_rare'][data-series='scarlet_purple']
-    .card_rarity_shine::after {
-    --step: 5%;
-    content: '';
-    position: absolute;
-    inset: -0.5rem;
-    border-radius: inherit;
-    background: linear-gradient(
-        45deg,
-        #dedede,
-        #ffffff 16%,
-        #dedede 21%,
-        #ffffff 24%,
-        #454545 27%,
-        #dedede 36%,
-        #ffffff 45%,
-        #ffffff 60%,
-        #454545 72%,
-        #ffffff 80%,
-        #dedede 84%,
-        #a1a1a1
     );
     background-size: 400%;
     animation: gradientShift 20s linear infinite;
