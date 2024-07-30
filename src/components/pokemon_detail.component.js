@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ShinyStarComponent } from './shiny_start.component';
 
 export const PokemonDetail = ({ pokemon }) => {
     const [isWalking, setIsWalking] = useState(
@@ -18,11 +19,12 @@ export const PokemonDetail = ({ pokemon }) => {
     return (
         <div className="flex flex-col items-center justify-center p-4 ">
             <div
-                className="mb-12 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500  shadow-md items-center font-space-mono"
-                id="username"
+                className="mb-5 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500  shadow-md items-center font-space-mono"
+                id="name"
             >
                 {pokemon.name}
             </div>
+            <ShinyStarComponent isShiny={pokemon.isShiny} />
             <img
                 src={pokemon.image}
                 alt="full"

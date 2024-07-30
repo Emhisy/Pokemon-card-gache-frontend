@@ -1,4 +1,5 @@
 import { keepPokemonUtil } from '../util';
+import { ShinyStarComponent } from './shiny_start.component';
 import { SummonAnimationComponent } from './summun_animation.component';
 
 export const SummonResultComponent = ({ pokemonSummoned }) => {
@@ -17,6 +18,7 @@ export const SummonResultComponent = ({ pokemonSummoned }) => {
                     {pokemonSummoned.name}
                 </div>
 
+                <ShinyStarComponent isShiny={pokemonSummoned.isShiny} />
                 <img
                     src={pokemonSummoned.image}
                     alt="full"
