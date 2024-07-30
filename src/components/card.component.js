@@ -14,13 +14,20 @@ export function CardComponent({ card, flipped = true }) {
     const [pointerFromTop, setPointerFromTop] = useState(0);
     const [transition, setTransition] = useState('transform 0.4s ease-out');
     // const [transform, setTransform] = useState(`rotateX(0deg) rotateY(0deg)`);
+    const [isInteracting, setIsInteracting] = useState(false);
+
+    const onMouseEnter = () => {
+        if (isFlipped && !isMobile) {
+            setIsFlipped(false);
+        }
+        setIsInteracting(true);
+    };
 
     const onMouseMove = (e) => {
         let el = e.target;
         let card = el.getBoundingClientRect();
         let w = el.clientWidth;
         let h = el.clientHeight;
-        console.log(w, h);
         let cursorX = (e.clientX - card.left) / w;
         let cursorY = (e.clientY - card.top) / h;
 
@@ -50,27 +57,26 @@ export function CardComponent({ card, flipped = true }) {
     };
 
     const onMouseLeave = () => {
-        setX(50 + '%');
-        setY(50 + '%');
-        setBgX(backgroundX + '%');
-        setBgY(backgroundY + '%');
-        setRX(0 + 'deg');
-        setRY(0 + 'deg');
-        setPointerFromCenter(0);
-        setPointerFromLeft(0.5);
-        setPointerFromTop(0.5);
-        setTimeout(() => {}, 1000);
+        console.log('in');
+        setTimeout(() => {
+            const snapStiff = 0.01;
+            const snapDamp = 0.06;
+            setX(50 + '%');
+            setY(50 + '%');
+            setBgX(backgroundX + '%');
+            setBgY(backgroundY + '%');
+            setRX(0 + 'deg');
+            setRY(0 + 'deg');
+            setPointerFromCenter(0);
+            setPointerFromLeft(0.5);
+            setPointerFromTop(0.5);
+            setIsInteracting(false);
+        }, 3000);
     };
 
     const [isFlipped, setIsFlipped] = useState(isMobile ? false : flipped);
 
     const [isClicked, setIsClicked] = useState(false);
-
-    const handleCardHover = (e) => {
-        if (isFlipped && !isMobile) {
-            setIsFlipped(false);
-        }
-    };
 
     const handleCardClick = () => {
         if (!isMobile) {
@@ -84,18 +90,22 @@ export function CardComponent({ card, flipped = true }) {
                 isClicked
                     ? 'fixed inset-0 flex items-center justify-center z-50'
                     : ''
-            }`}
-            style={{
-                '--pointer-x': cursorX,
-                '--pointer-y': cursorY,
-                '--rotate-x': rotateX,
-                '--rotate-y': rotateY,
-                '--background-x': backgroundX,
-                '--background-y': backgroundY,
-                '--pointer-from-left': pointerFromLeft,
-                '--pointer-from-top': pointerFromTop,
-                '--pointer-from-center': pointerFromCenter,
-            }}
+            } ${isInteracting ? 'interacting' : ''}`}
+            style={
+                isInteracting
+                    ? {
+                          '--pointer-x': cursorX,
+                          '--pointer-y': cursorY,
+                          '--rotate-x': rotateX,
+                          '--rotate-y': rotateY,
+                          '--background-x': backgroundX,
+                          '--background-y': backgroundY,
+                          '--pointer-from-left': pointerFromLeft,
+                          '--pointer-from-top': pointerFromTop,
+                          '--pointer-from-center': pointerFromCenter,
+                      }
+                    : {}
+            }
             data-rarity={card.rarityEffect}
             data-effect={card.effect}
             data-series={card.series}
@@ -114,7 +124,7 @@ export function CardComponent({ card, flipped = true }) {
                         //     'transform 0.5s ease, width 0.5s ease, height 0.5s ease',
                     }}
                     onClick={handleCardClick}
-                    onMouseEnter={handleCardHover}
+                    onMouseEnter={onMouseEnter}
                     onMouseMove={onMouseMove}
                     onMouseLeave={onMouseLeave}
                 >

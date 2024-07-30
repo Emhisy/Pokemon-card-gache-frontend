@@ -4,11 +4,11 @@
 
 */
 
-.card[data-effect='radiant rare'] .card__shine {
+.card[data-effect='radiant rare'].interacting .card__shine {
     clip-path: var(--clip-borders);
 }
 
-.card[data-effect='radiant rare'] .card__shine:after {
+.card[data-effect='radiant rare'].interacting .card__shine:after {
     clip-path: var(--clip);
 }
 
@@ -18,7 +18,7 @@
 
 */
 
-.card[data-effect='radiant rare'] .card__shine {
+.card[data-effect='radiant rare'].interacting .card__shine {
     --barwidth: 1.2%;
     --space: 200px;
     --hue: 50;
@@ -92,7 +92,7 @@
     mix-blend-mode: color-dodge;
 }
 
-.card[data-effect='radiant rare'] .card__shine:after {
+.card[data-effect='radiant rare'].interacting .card__shine:after {
     content: '';
 
     background-image: var(--foil),
@@ -118,7 +118,7 @@
     background-blend-mode: hard-light;
 }
 
-.card[data-effect='radiant rare'] .card__shine:before {
+.card[data-effect='radiant rare'].interacting .card__shine:before {
     content: '';
     z-index: 2;
     grid-area: 1/1;
@@ -163,13 +163,13 @@
 
 */
 
-.card:not(.masked)[data-effect='radiant rare'] .card__shine,
-.card:not(.masked)[data-effect='radiant rare'] .card__shine:after {
+.card:not(.masked)[data-effect='radiant rare'].interacting .card__shine,
+.card:not(.masked)[data-effect='radiant rare'].interacting .card__shine:after {
     --mask: none;
     --foil: url('/img/trainerbg.png');
     --imgsize: 25% auto;
 }
 
-.card:not(.masked)[data-effect='radiant rare'] .card__shine:after {
+.card:not(.masked)[data-effect='radiant rare'].interacting .card__shine:after {
     background-blend-mode: difference;
 }

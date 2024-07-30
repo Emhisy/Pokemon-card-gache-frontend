@@ -60,12 +60,6 @@
     --clip-borders: inset(2.8% 4% round 2.55% / 1.5%);
 }
 
-/* .card__shine,
-.card__glare {
-    will-change: transform, opacity, background-image, background-size,
-        background-position, background-blend-mode, filter;
-} */
-
 /*********************** 
     CARD ROTATION 
 ***********************/
@@ -92,12 +86,8 @@
     CARD 3D EFFECT 
 ***********************/
 
-/* .card__wrapper {
+.card__shine,
+.card__glare {
+    will-change: transform, opacity, background-image, background-size,
+        background-position, background-blend-mode, filter;
 }
-
-.card__3d {
-    transform: rotateY(var(--r-x)) rotateX(var(--r-y));
-    width: fit-content;
-    inset: 0;
-    clip-path: inset(0 0 0 0 round 25px);
-} */

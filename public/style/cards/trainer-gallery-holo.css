@@ -10,9 +10,10 @@
 
 */
 
-.card[data-effect='trainer gallery rare holo'] .card__shine,
-.card[data-effect='rare holo'][data-trainer-gallery='true'] .card__shine,
-.card[data-set='swshp'][data-number='swsh020'] .card__shine {
+.card[data-effect='trainer gallery rare holo'].interacting .card__shine,
+.card[data-effect='rare holo'][data-trainer-gallery='true'].interacting
+    .card__shine,
+.card[data-set='swshp'][data-number='swsh020'].interacting .card__shine {
     --space: 5%;
     --angle: -22deg;
     --imgsize: 300% 400%;
@@ -39,9 +40,10 @@
         contrast(2.3) saturate(1);
 }
 
-.card[data-effect='trainer gallery rare holo'] .card__shine:after,
-.card[data-effect='rare holo'][data-trainer-gallery='true'] .card__shine:after,
-.card[data-set='swshp'][data-number='swsh020'] .card__shine:after {
+.card[data-effect='trainer gallery rare holo'].interacting .card__shine:after,
+.card[data-effect='rare holo'][data-trainer-gallery='true'].interacting
+    .card__shine:after,
+.card[data-set='swshp'][data-number='swsh020'].interacting .card__shine:after {
     content: '';
 
     background-image: radial-gradient(
@@ -60,9 +62,10 @@
     mix-blend-mode: hard-light;
 }
 
-.card[data-effect='trainer gallery rare holo'] .card__shine:before,
-.card[data-effect='rare holo'][data-trainer-gallery='true'] .card__shine:before,
-.card[data-set='swshp'][data-number='swsh020'] .card__shine:before {
+.card[data-effect='trainer gallery rare holo'].interacting .card__shine:before,
+.card[data-effect='rare holo'][data-trainer-gallery='true'].interacting
+    .card__shine:before,
+.card[data-set='swshp'][data-number='swsh020'].interacting .card__shine:before {
     content: none;
     display: none;
 }

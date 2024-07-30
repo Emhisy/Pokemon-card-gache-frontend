@@ -4,12 +4,14 @@
 
 */
 
-.card[data-effect='rare holo cosmos'][data-subtypes^='stage'] .card__shine,
+.card[data-effect='rare holo cosmos'][data-subtypes^='stage'].interacting
+    .card__shine,
 .card[data-effect='rare holo cosmos'][data-subtypes^='stage']
     .card__glare:after {
     clip-path: var(--clip-stage);
 }
-.card[data-effect='rare holo cosmos'][data-subtypes^='supporter'] .card__shine,
+.card[data-effect='rare holo cosmos'][data-subtypes^='supporter'].interacting
+    .card__shine,
 .card[data-effect='rare holo cosmos'][data-subtypes^='supporter']
     .card__glare:after {
     clip-path: var(--clip-trainer);
@@ -21,7 +23,7 @@
 
 */
 
-.card[data-effect='rare holo cosmos'] .card__shine {
+.card[data-effect='rare holo cosmos'].interacting .card__shine {
     --space: 4%;
 
     clip-path: var(--clip);
@@ -62,7 +64,7 @@
     mix-blend-mode: color-dodge;
 }
 
-.card[data-effect='rare holo cosmos'] .card__shine:before {
+.card[data-effect='rare holo cosmos'].interacting .card__shine:before {
     content: '';
     z-index: 2;
 
@@ -96,7 +98,7 @@
     mix-blend-mode: overlay;
 }
 
-.card[data-effect='rare holo cosmos'] .card__shine:after {
+.card[data-effect='rare holo cosmos'].interacting .card__shine:after {
     content: '';
     z-index: 3;
 

@@ -10,7 +10,7 @@
 
 */
 
-.card[data-effect='amazing rare'] .card__shine {
+.card[data-effect='amazing rare'].interacting .card__shine {
     background-image: var(--glitter), var(--glitter),
         radial-gradient(
             farthest-corner circle at var(--pointer-x) var(--pointer-y),
@@ -26,7 +26,7 @@
     filter: brightness(1) contrast(1) saturate(0.9);
 }
 
-.card[data-effect='amazing rare'] .card__shine:before {
+.card[data-effect='amazing rare'].interacting .card__shine:before {
     content: '';
     -webkit-mask-image: none !important;
     mask-image: none !important;
@@ -48,7 +48,7 @@
     opacity: 0.5;
 }
 
-.card[data-effect='amazing rare'] .card__shine:after {
+.card[data-effect='amazing rare'].interacting .card__shine:after {
     content: '';
     -webkit-mask-image: none !important;
     mask-image: none !important;
@@ -114,7 +114,7 @@
 
 */
 
-.card:not(.masked)[data-effect='amazing rare'] .card__shine {
+.card:not(.masked)[data-effect='amazing rare'].interacting .card__shine {
     clip-path: var(--clip);
 }
 

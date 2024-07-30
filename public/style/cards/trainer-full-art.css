@@ -11,12 +11,14 @@
 
 */
 
-.card[data-subtypes*='supporter'][data-effect='rare ultra'] .card__shine {
+.card[data-subtypes*='supporter'][data-effect='rare ultra'].interacting
+    .card__shine {
     filter: brightness(calc((var(--pointer-from-center) * 0.05) + 0.8))
         contrast(1.75) saturate(1.2);
 }
 
-.card[data-subtypes*='supporter'][data-effect='rare ultra'] .card__shine:after {
+.card[data-subtypes*='supporter'][data-effect='rare ultra'].interacting
+    .card__shine:after {
     filter: brightness(calc((var(--pointer-from-center) * 0.4) + 0.85))
         contrast(2) saturate(0.5);
 }

@@ -15,10 +15,10 @@
     filter: brightness(0.7) contrast(2) saturate(0.5);
 }
 
-.card[data-effect='rare holo v'] .card__shine,
-.card[data-effect='rare holo v'] .card__shine:after,
-.card[data-subtypes='v-union'] .card__shine,
-.card[data-subtypes='v-union'] .card__shine:after {
+.card[data-effect='rare holo v'].interacting .card__shine,
+.card[data-effect='rare holo v'].interacting .card__shine:after,
+.card[data-subtypes='v-union'].interacting .card__shine,
+.card[data-subtypes='v-union'].interacting .card__shine:after {
     --space: 5%;
     --angle: 133deg;
     --imgsize: 500px;
@@ -59,8 +59,8 @@
     filter: brightness(0.8) contrast(2.95) saturate(0.65);
 }
 
-.card[data-effect='rare holo v'] .card__shine:after,
-.card[data-subtypes='v-union'] .card__shine:after {
+.card[data-effect='rare holo v'].interacting .card__shine:after,
+.card[data-subtypes='v-union'].interacting .card__shine:after {
     content: '';
 
     background-position: center, 0% var(--background-y),

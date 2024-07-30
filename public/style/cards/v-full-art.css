@@ -10,11 +10,16 @@
 
 */
 
-.card[data-effect='rare ultra'][data-supertype='pokémon'] .card__shine,
-.card[data-effect='rare ultra'][data-supertype='pokémon'] .card__shine:after,
-.card[data-effect='rare ultra'][data-subtypes*='supporter'] .card__shine,
-.card[data-effect='rare ultra'][data-subtypes*='supporter'] .card__shine:after,
-.card[data-effect='rare holo v'][data-trainer-gallery='true'] .card__shine,
+.card[data-effect='rare ultra'][data-supertype='pokémon'].interacting
+    .card__shine,
+.card[data-effect='rare ultra'][data-supertype='pokémon'].interacting
+    .card__shine:after,
+.card[data-effect='rare ultra'][data-subtypes*='supporter'].interacting
+    .card__shine,
+.card[data-effect='rare ultra'][data-subtypes*='supporter'].interacting
+    .card__shine:after,
+.card[data-effect='rare holo v'][data-trainer-gallery='true'].interacting
+    .card__shine,
 .card[data-effect='rare holo v'][data-trainer-gallery='true']
     .card__shine:after {
     --space: 5%;
@@ -60,8 +65,10 @@
         contrast(1.4) saturate(2.25);
 }
 
-.card[data-supertype='pokémon'][data-effect='rare ultra'] .card__shine:after,
-.card[data-subtypes*='supporter'][data-effect='rare ultra'] .card__shine:after,
+.card[data-supertype='pokémon'][data-effect='rare ultra'].interacting
+    .card__shine:after,
+.card[data-subtypes*='supporter'][data-effect='rare ultra'].interacting
+    .card__shine:after,
 .card[data-trainer-gallery='true'][data-effect='rare holo v']
     .card__shine:after {
     content: '';
@@ -82,7 +89,8 @@
     mix-blend-mode: exclusion; */
 }
 
-.card[data-supertype='pokémon'][data-effect='rare ultra'] .card__shine:before,
+.card[data-supertype='pokémon'][data-effect='rare ultra'].interacting
+    .card__shine:before,
 .card[data-subtypes*='supporter'][data-effect='rare ultra']
     .card__shine:before {
     content: '';

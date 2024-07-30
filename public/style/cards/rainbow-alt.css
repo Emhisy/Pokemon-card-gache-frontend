@@ -10,8 +10,9 @@
 
 */
 
-.card[data-effect='rare rainbow alt'] .card__shine,
-.card[data-effect='rare holo vmax'][data-trainer-gallery='true'] .card__shine {
+.card[data-effect='rare rainbow alt'].interacting .card__shine,
+.card[data-effect='rare holo vmax'][data-trainer-gallery='true'].interacting
+    .card__shine {
     --imgsize: cover;
 
     --r-clr-1: hsl(0, 57%, 37%);
@@ -67,7 +68,7 @@
         contrast(3) saturate(1.8);
 }
 
-.card[data-effect='rare rainbow alt'] .card__shine:after,
+.card[data-effect='rare rainbow alt'].interacting .card__shine:after,
 .card[data-effect='rare holo vmax'][data-trainer-gallery='true']
     .card__shine:after {
     content: '';
@@ -111,7 +112,7 @@
     opacity: calc(1.2 + (var(--pointer-from-center) / 2) * -1);
 }
 
-.card[data-effect='rare rainbow alt'] .card__shine:before,
+.card[data-effect='rare rainbow alt'].interacting .card__shine:before,
 .card[data-effect='rare holo vmax'][data-trainer-gallery='true']
     .card__shine:before {
     content: '';
@@ -149,7 +150,7 @@
 
 */
 
-.card:not(.masked)[data-effect='rare rainbow alt'] .card__shine,
+.card:not(.masked)[data-effect='rare rainbow alt'].interacting .card__shine,
 .card:not(.masked)[data-effect='rare holo vmax'][data-trainer-gallery='true']
     .card__shine {
     --mask: none;

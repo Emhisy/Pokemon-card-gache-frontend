@@ -4,13 +4,14 @@
 
 */
 
-.card[data-effect='rare holo'][data-subtypes^='stage'] .card__shine,
+.card[data-effect='rare holo'][data-subtypes^='stage'].interacting .card__shine,
 .card[data-effect='rare holo'][data-subtypes^='stage'] .card__glare:after {
     clip-path: var(--clip-stage);
 }
-.card[data-effect='rare holo'][data-subtypes^='supporter'] .card__shine,
+.card[data-effect='rare holo'][data-subtypes^='supporter'].interacting
+    .card__shine,
 .card[data-effect='rare holo'][data-subtypes^='supporter'] .card__glare:after,
-.card[data-effect='rare holo'][data-subtypes^='item'] .card__shine,
+.card[data-effect='rare holo'][data-subtypes^='item'].interacting .card__shine,
 .card[data-effect='rare holo'][data-subtypes^='item'] .card__glare:after {
     clip-path: var(--clip-trainer);
 }
@@ -21,7 +22,7 @@
 
 */
 
-.card[data-effect='rare holo'] .card__shine {
+.card[data-effect='rare holo'].interacting .card__shine {
     --scanlines-space: 1px;
     --scanlines-light: #666;
     --scanlines-dark: black;
@@ -69,7 +70,7 @@
     mix-blend-mode: color-dodge;
 }
 
-.card[data-effect='rare holo'] .card__shine:before {
+.card[data-effect='rare holo'].interacting .card__shine:before {
     content: '';
 
     background-image: repeating-linear-gradient(
@@ -109,7 +110,7 @@
     mix-blend-mode: hard-light;
 }
 
-.card[data-effect='rare holo'] .card__shine:after {
+.card[data-effect='rare holo'].interacting .card__shine:after {
     content: '';
 
     background-image: radial-gradient(
@@ -128,7 +129,7 @@
 }
 
 @media screen and (max-width: 900px) {
-    .card[data-effect='rare holo'] .card__shine {
+    .card[data-effect='rare holo'].interacting .card__shine {
         --scanlines-space: 0.5px;
     }
 }

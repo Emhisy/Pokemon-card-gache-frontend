@@ -10,7 +10,7 @@
 
 */
 
-.card[data-effect='rare rainbow'] .card__shine {
+.card[data-effect='rare rainbow'].interacting .card__shine {
     --r-clr-1: hsl(0, 57%, 37%);
     --r-clr-2: hsl(40, 53%, 39%);
     --r-clr-3: hsl(90, 60%, 35%);
@@ -60,7 +60,7 @@
         contrast(2.2) saturate(0.75);
 }
 
-.card[data-effect='rare rainbow'] .card__shine:after {
+.card[data-effect='rare rainbow'].interacting .card__shine:after {
     content: '';
 
     -webkit-mask-image: none !important;
@@ -102,7 +102,7 @@
     mix-blend-mode: color-dodge;
 }
 
-.card[data-effect='rare rainbow'] .card__shine:before {
+.card[data-effect='rare rainbow'].interacting .card__shine:before {
     content: '';
 
     background-image: var(--foil);
@@ -140,7 +140,7 @@
 
 */
 
-.card:not(.masked)[data-effect='rare rainbow'] .card__shine {
+.card:not(.masked)[data-effect='rare rainbow'].interacting .card__shine {
     --foil: url('/img/illusion-mask.png');
     --imgsize: 33%;
 }

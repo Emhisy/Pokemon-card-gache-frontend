@@ -10,7 +10,7 @@
 
 */
 
-.card[data-effect='rare shiny vmax'] .card__shine {
+.card[data-effect='rare shiny vmax'].interacting .card__shine {
     --imgsize: cover;
     --angle: -30deg;
 
@@ -64,7 +64,7 @@
     filter: brightness(1) contrast(1) saturate(0.85);
 }
 
-.card[data-effect='rare shiny vmax'] .card__shine:before {
+.card[data-effect='rare shiny vmax'].interacting .card__shine:before {
     content: '';
     -webkit-mask-image: none !important;
     mask-image: none !important;
@@ -86,7 +86,7 @@
     opacity: 0.35;
 }
 
-.card[data-effect='rare shiny vmax'] .card__shine:after {
+.card[data-effect='rare shiny vmax'].interacting .card__shine:after {
     content: '';
     -webkit-mask-image: none !important;
     mask-image: none !important;

@@ -10,8 +10,8 @@
 
 */
 
-.card[data-effect='rare shiny v'] .card__shine,
-.card[data-effect='rare shiny v'] .card__shine:after {
+.card[data-effect='rare shiny v'].interacting .card__shine,
+.card[data-effect='rare shiny v'].interacting .card__shine:after {
     --space: 5%;
     --angle: 133deg;
     --imgsize: cover;
@@ -55,7 +55,7 @@
         contrast(1.4) saturate(2.25);
 }
 
-.card[data-effect='rare shiny v'] .card__shine:after {
+.card[data-effect='rare shiny v'].interacting .card__shine:after {
     content: '';
 
     background-position: center center, 0% var(--background-y),
@@ -70,7 +70,7 @@
     mix-blend-mode: exclusion;
 }
 
-.card[data-effect='rare shiny v'] .card__shine:before {
+.card[data-effect='rare shiny v'].interacting .card__shine:before {
     content: '';
     -webkit-mask-image: none;
     mask-image: none;
@@ -117,8 +117,8 @@
 
 */
 
-.card:not(.masked)[data-effect='rare shiny v'] .card__shine,
-.card:not(.masked)[data-effect='rare shiny v'] .card__shine:after {
+.card:not(.masked)[data-effect='rare shiny v'].interacting .card__shine,
+.card:not(.masked)[data-effect='rare shiny v'].interacting .card__shine:after {
     --mask: none;
     --foil: url('/img/illusion.png');
     --imgsize: 33%;
@@ -133,12 +133,12 @@
         contrast(2) saturate(1.5);
 }
 
-.card:not(.masked)[data-effect='rare shiny v'] .card__shine:before {
+.card:not(.masked)[data-effect='rare shiny v'].interacting .card__shine:before {
     content: none;
     display: none;
 }
 
-.card:not(.masked)[data-effect='rare shiny v'] .card__shine:after {
+.card:not(.masked)[data-effect='rare shiny v'].interacting .card__shine:after {
     filter: brightness(calc((var(--pointer-from-center) * 0.5) + 0.8))
         contrast(1.6) saturate(1.4);
 }
