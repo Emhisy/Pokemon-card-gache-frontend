@@ -25,16 +25,14 @@
   BASE STYLES / VARIABLES
 */
 
-.card:not(.interacting) .card__translater,
+/* .card:not(.interacting) .card__translater,
 .card:not(.interacting) .card__rotator,
 .card:not(.interacting) .card__shine,
 .card:not(.interacting) .card__glare {
-    /* if this card is not in a framework, we can add simply
-    hover effects when it's not "interactive" */
     transition: all 0.3s ease;
-}
+} */
 
-.card:not(.interacting):hover {
+/* .card:not(.interacting):hover {
     --pointer-x: 25% !important;
     --pointer-y: 10% !important;
     --card-scale: 1.1 !important;
@@ -48,7 +46,7 @@
     --pointer-from-center: 0.9 !important;
     --pointer-from-top: 0.11 !important;
     --pointer-from-left: 0.25 !important;
-}
+} */
 
 .card__shine:before,
 .card__shine:after {
@@ -138,11 +136,11 @@
 
 */
 
-.card__rotator {
-    -webkit-transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+.card__rotator:not(.interacting) {
+    /* -webkit-transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y)); */
     /* -webkit-transform-style: preserve-3d; */
-    transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
-    /* transform-style: preserve-3d; */
+    transform-style: preserve-3d;
+    transition: all 0.8s ease;
 
     /* performance */
     /* pointer-events: auto; */
@@ -150,6 +148,9 @@
     /* isolation: isolate; <-- this improves perf, but breaks backface visibility on Chrome. */
 }
 
+.card.interacting .card__rotator {
+    transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+}
 .card:not(.interactive):hover {
     --card-scale: 1.1 !important;
 }

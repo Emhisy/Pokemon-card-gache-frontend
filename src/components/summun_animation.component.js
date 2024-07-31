@@ -7,17 +7,19 @@ export const SummonAnimationComponent = ({ status, isShiny }) => {
 
     useEffect(() => {
         switch (`${isShiny ? 'shiny' : ''} ${status}`) {
-            case ' legendary':
-                setSource('/video/summon_legendary.mp4');
-                break;
             case ' fabulous':
-                setSource('/video/summon_fabulous.mp4');
+            case ' legendary':
+                setSource('/video/summon_high.mp4');
                 break;
-            case 'shiny legendary':
-                setSource('/video/summon_legendary_shiny.mp4');
+            case ' subLegendary':
+                setSource('/video/summon_mid.mp4');
                 break;
             case 'shiny fabulous':
-                setSource('/video/summon_fabulous_shiny.mp4');
+            case 'shiny legendary':
+                setSource('/video/summon_high_shiny.mp4');
+                break;
+            case 'shiny subLegendary':
+                setSource('/video/summon_mid_shiny.mp4');
                 break;
             case 'shiny commun':
                 setSource('/video/summon_commun_shiny.mp4');
