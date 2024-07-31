@@ -136,7 +136,7 @@
 
 */
 
-.card__rotator:not(.interacting) {
+.card:not(.interacting) .card__rotator {
     /* -webkit-transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y)); */
     /* -webkit-transform-style: preserve-3d; */
     transform-style: preserve-3d;

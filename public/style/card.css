@@ -86,18 +86,22 @@
     CARD 3D EFFECT 
 ***********************/
 
-/* .card__shine,
+.card {
+    perspective: 1000px;
+    overflow: visible; /* Ensure overflow does not cut off transformed elements */
+}
+
+.card__shine,
 .card__glare {
     will-change: transform, opacity, background-image, background-size,
         background-position, background-blend-mode, filter;
-} */
-
-/*
-.card__rotator {
-  transform-style: preserve-3d;
-  transition: all 0.8s ease;
 }
 
+.card__rotator {
+    /* transform-style: preserve-3d;
+    transition: all 0.8s ease; */
+}
+/*
 .card__front__rotate,
 .card__back__rotate {
   backface-visibility: hidden;
@@ -150,8 +154,3 @@
   overflow: visible; 
 }
 */
-
-.card {
-    perspective: 1000px;
-    overflow: visible; /* Ensure overflow does not cut off transformed elements */
-}
