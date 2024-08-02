@@ -1,4 +1,4 @@
-export const CardDrawButtonComponent = ({ onClick }) => {
+export const CardsPullButtonComponent = ({ onClick }) => {
     return (
         <div className="flex flex-col justify-center items-center h-80">
             <button

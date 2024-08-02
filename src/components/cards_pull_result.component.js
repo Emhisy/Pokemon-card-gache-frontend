@@ -1,6 +1,6 @@
 import { CardComponent } from '.';
 
-export const DrawResultComponent = ({ results }) => {
+export const CardsPullResultComponent = ({ results }) => {
     const formatResults = (cards) => {
         cards = cards.sort(() => Math.random() - 0.5);
         return cards.map((card, index) => (

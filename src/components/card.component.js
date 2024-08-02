@@ -1,12 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { isMobile } from 'react-device-detect';
 
 export function CardComponent({ card, flipped = true }) {
     const [isFlipped, setIsFlipped] = useState(isMobile ? false : flipped);
     const [isInteracting, setIsInteracting] = useState(false);
     const [isClicked, setIsClicked] = useState(false);
-    const [isRotated, setIsRotated] = useState(false);
-    const [style, setStyle] = useState({});
     const [pointerFromCenter, setPointerFromCenter] = useState('0');
     const [pointerFromLeft, setPointerFromLeft] = useState(0);
     const [pointerFromTop, setPointerFromTop] = useState(0);
@@ -17,10 +15,6 @@ export function CardComponent({ card, flipped = true }) {
     const [backgroundY, setBackgroundY] = useState('0%');
     const [rotateX, setRotateX] = useState('0deg');
     const [rotateY, setRotateY] = useState('0deg');
-
-    useEffect(() => {
-        console.log('isFlipped changed:', isFlipped);
-    }, [isFlipped]);
 
     const onMouseEnter = () => {
         if (isFlipped && !isMobile) {
@@ -62,8 +56,6 @@ export function CardComponent({ card, flipped = true }) {
 
     const onMouseLeave = () => {
         setTimeout(() => {
-            const snapStiff = 0.01;
-            const snapDamp = 0.06;
             setPointerX(50 + '%');
             setPointerY(50 + '%');
             setBackgroundX(backgroundX + '%');
@@ -80,11 +72,6 @@ export function CardComponent({ card, flipped = true }) {
     const handleCardClick = () => {
         if (!isMobile) {
             setIsClicked(!isClicked);
-        }
-    };
-    const onTransitionEnd = () => {
-        if (!isInteracting && !isFlipped) {
-            setIsRotated(true);
         }
     };
 

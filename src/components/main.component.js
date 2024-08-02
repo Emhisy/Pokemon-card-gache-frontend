@@ -3,8 +3,8 @@ import { getLadder, drawCardUtil } from '../util/index';
 import {
     LadderComponent,
     TimerComponent,
-    CardDrawButtonComponent,
-    DrawResultComponent,
+    CardsPullButtonComponent,
+    CardsPullResultComponent,
     LoadingComponent,
 } from '../components/index';
 import { useState } from 'react';
@@ -49,11 +49,11 @@ export const MainComponent = ({ isConnected }) => {
     if (!results.length) {
         return (
             <>
-                <div>
+                <div className="pt-20">
                     {isLoading ? (
-                        ''
+                        <LoadingComponent />
                     ) : (
-                        <CardDrawButtonComponent
+                        <CardsPullButtonComponent
                             onClick={handleInvocationClick}
                         />
                     )}
@@ -67,6 +67,6 @@ export const MainComponent = ({ isConnected }) => {
         if (isLoading) {
             return <LoadingComponent />;
         }
-        return <DrawResultComponent results={results} />;
+        return <CardsPullResultComponent results={results} />;
     }
 };

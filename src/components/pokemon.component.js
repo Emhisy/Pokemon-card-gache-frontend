@@ -4,6 +4,7 @@ import {
     SummonPokemonButtonComponent,
     PokemonDetail,
     SummonResultComponent,
+    LoadingComponent,
 } from '../components/index';
 import { summonPokemonUtil } from '../util';
 
@@ -24,6 +25,7 @@ export const PokemonComponent = ({ isConnected, pokemon }) => {
     if (!Object.keys(pokemonSummoned).length) {
         return (
             <>
+                {isLoading ? <LoadingComponent /> : ''}
                 {isTooSoon ? (
                     <TimerComponent endTimestamp={lastTimeSummon + pullTimer} />
                 ) : (
@@ -42,8 +44,10 @@ export const PokemonComponent = ({ isConnected, pokemon }) => {
             </>
         );
     }
+
     return (
         <div>
+            {isLoading ? <LoadingComponent /> : ''}
             <SummonResultComponent pokemonSummoned={pokemonSummoned} />
         </div>
     );
