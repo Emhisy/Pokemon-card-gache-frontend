@@ -10,7 +10,7 @@ import {
 import { useState } from 'react';
 
 export const MainComponent = ({ isConnected }) => {
-    const pullTimer = parseInt(localStorage.getItem('summonTimer'));
+    const pullTimer = parseInt(localStorage.getItem('pullTimer'));
     const lastTimePull = parseInt(localStorage.getItem('lastTimePull'), 10);
     const isTooSoon = pullTimer >= Math.floor(Date.now() / 1000) - lastTimePull;
     const [results, setResults] = useState([]);
