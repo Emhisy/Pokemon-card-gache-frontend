@@ -9,7 +9,7 @@ import {
 import { summonPokemonUtil } from '../util';
 
 export const PokemonComponent = ({ isConnected, pokemon }) => {
-    const pullTimer = 60 * 10;
+    const pullTimer = localStorage.getItem('summonTimer');
     const lastTimeSummon = parseInt(localStorage.getItem('lastTimeSummon'), 10);
     const isTooSoon =
         pullTimer >= Math.floor(Date.now() / 1000) - lastTimeSummon;
@@ -25,14 +25,18 @@ export const PokemonComponent = ({ isConnected, pokemon }) => {
     if (!Object.keys(pokemonSummoned).length) {
         return (
             <>
-                {isLoading ? <LoadingComponent /> : ''}
-                {isTooSoon ? (
-                    <TimerComponent endTimestamp={lastTimeSummon + pullTimer} />
-                ) : (
-                    <SummonPokemonButtonComponent
-                        onClick={handleInvocationClick}
-                    />
-                )}
+                <div className="pt-20">
+                    {isLoading ? <LoadingComponent /> : ''}
+                    {isTooSoon ? (
+                        <TimerComponent
+                            endTimestamp={lastTimeSummon + pullTimer}
+                        />
+                    ) : (
+                        <SummonPokemonButtonComponent
+                            onClick={handleInvocationClick}
+                        />
+                    )}
+                </div>
 
                 {Object.keys(pokemon).length ? (
                     <div>
@@ -46,7 +50,7 @@ export const PokemonComponent = ({ isConnected, pokemon }) => {
     }
 
     return (
-        <div>
+        <div className="pt-20">
             {isLoading ? <LoadingComponent /> : ''}
             <SummonResultComponent pokemonSummoned={pokemonSummoned} />
         </div>

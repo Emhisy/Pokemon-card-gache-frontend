@@ -10,7 +10,6 @@ export const getConnect = async (sessionId) => {
         }
 
         localStorage.setItem('SessionId', value);
-
         try {
             const response = await getDataFromBackend(
                 '/login',
@@ -30,6 +29,10 @@ export const getConnect = async (sessionId) => {
                 'lastTimeSummon',
                 await response?.lastTimeSummon
             );
+            localStorage.setItem('setUrl', response?.setUrl);
+            localStorage.setItem('pullTimer', response?.pullTimer);
+            localStorage.setItem('summonTimer', response?.summonTimer);
+
             return true;
         } catch {
             localStorage.clear();
