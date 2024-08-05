@@ -9,7 +9,7 @@ import {
 import { summonPokemonUtil } from '../util';
 
 export const PokemonComponent = ({ isConnected, pokemon }) => {
-    const pullTimer = localStorage.getItem('summonTimer');
+    const pullTimer = parseInt(localStorage.getItem('summonTimer'));
     const lastTimeSummon = parseInt(localStorage.getItem('lastTimeSummon'), 10);
     const isTooSoon =
         pullTimer >= Math.floor(Date.now() / 1000) - lastTimeSummon;
