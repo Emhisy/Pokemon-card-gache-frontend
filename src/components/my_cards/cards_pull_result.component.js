@@ -1,4 +1,4 @@
-import { CardComponent } from '.';
+import { CardComponent } from '../';
 
 export const CardsPullResultComponent = ({ results }) => {
     const formatResults = (cards) => {

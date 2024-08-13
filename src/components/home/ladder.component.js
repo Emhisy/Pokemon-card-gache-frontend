@@ -1,4 +1,4 @@
-import { CardComponent } from './';
+import { CardComponent } from '../';
 
 const LadderComponent = ({ results }) => {
     const formatResults = (results) => {

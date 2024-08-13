@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import { summonPokemonUtil } from '../../util';
 import {
-    TimerComponent,
-    SummonPokemonButtonComponent,
-    PokemonDetail,
-    SummonResultComponent,
     LoadingComponent,
-} from '../components/index';
-import { summonPokemonUtil } from '../util';
+    PokemonDetail,
+    SummonPokemonButtonComponent,
+    SummonResultComponent,
+    TimerComponent,
+} from '../index';
 
 export const PokemonComponent = ({ isConnected, pokemon }) => {
     const pullTimer = parseInt(localStorage.getItem('summonTimer'));

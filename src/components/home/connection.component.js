@@ -1,4 +1,4 @@
-import { discordRedirect } from '../util/connection.util';
+import { discordRedirect } from '../../util/';
 
 export const ConnectionComponent = ({ set }) => {
     // const [token, setToken] = useState('');

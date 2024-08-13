@@ -1,11 +1,11 @@
-import { getDataFromBackend } from '.';
+import { getDataFromBackend } from './';
 
-const drawCardUtil = async () => {
+export const drawCardUtil = async () => {
     const response = await getDataFromBackend('/cards/pull', {}, 'POST', true);
     return await response;
 };
 
-const getCardsOwnUtil = async (offset = 0) => {
+export const getCardsOwnUtil = async (offset = 0) => {
     const response = await getDataFromBackend(
         '/users/cards',
         { offset },
@@ -15,7 +15,7 @@ const getCardsOwnUtil = async (offset = 0) => {
     return await response;
 };
 
-const getLadder = async () => {
+export const getLadder = async () => {
     const response = await getDataFromBackend(
         '/cards/pull/latest',
         {},
@@ -24,5 +24,3 @@ const getLadder = async () => {
     );
     return await response;
 };
-
-export { drawCardUtil, getCardsOwnUtil, getLadder };

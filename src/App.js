@@ -9,8 +9,7 @@ import {
     MovingPokemonComponent,
     PokemonComponent,
 } from './components';
-import { getPokemonUtil } from './util';
-import { connect } from './util/connection.util';
+import { getPokemonUtil, loginToBackend } from './util';
 
 function App() {
     const [pokemon, setPokemon] = useState({});
@@ -20,7 +19,7 @@ function App() {
 
     useEffect(() => {
         const loadInformation = async () => {
-            const response = await connect();
+            const response = await loginToBackend();
             console.log(response);
             setIsConnected(response);
             setIsLoading(false);

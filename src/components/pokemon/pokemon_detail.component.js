@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShinyStarComponent } from './shiny_start.component';
+import { ShinyStarComponent } from './shiny_star.component';
 
 export const PokemonDetail = ({ pokemon }) => {
     const [isWalking, setIsWalking] = useState(
@@ -16,6 +16,7 @@ export const PokemonDetail = ({ pokemon }) => {
         localStorage.setItem('walking', !isWalking);
         setIsWalking(!isWalking);
     };
+
     return (
         <div className="flex flex-col items-center justify-center p-4 ">
             <div
@@ -37,7 +38,7 @@ export const PokemonDetail = ({ pokemon }) => {
             />
             <div className="flex flex-col space-y-4 mt-4">
                 <div className="flex items-center">
-                    <label className="mb-2 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500 shadow-md items-center font-space-mono inline-flex items-center cursor-pointer">
+                    <label className="mb-2 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500 shadow-md items-center font-space-mono inline-flex cursor-pointer">
                         <input
                             type="checkbox"
                             className="sr-only peer"
@@ -52,7 +53,7 @@ export const PokemonDetail = ({ pokemon }) => {
                 </div>
 
                 <div className="flex items-center">
-                    <label className="mb-2 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500 shadow-md items-center font-space-mono inline-flex items-center cursor-pointer">
+                    <label className="mb-2 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500 shadow-md items-center font-space-mono inline-flex cursor-pointer">
                         <input
                             type="checkbox"
                             className="sr-only peer"

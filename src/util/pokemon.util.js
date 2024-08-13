@@ -1,4 +1,4 @@
-import { getDataFromBackend } from '.';
+import { getDataFromBackend } from './';
 
 const summonPokemonUtil = async () => {
     localStorage.setItem('lastTimeSummon', Math.floor(Date.now() / 1000));
