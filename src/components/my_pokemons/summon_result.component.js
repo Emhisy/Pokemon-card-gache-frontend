@@ -1,5 +1,5 @@
-import { keepPokemonUtil } from '../util';
-import { ShinyStarComponent } from './shiny_start.component';
+import { keepPokemonUtil } from '../../util';
+import { ShinyStarComponent } from '../pokemon/shiny_star.component';
 import { SummonAnimationComponent } from './summun_animation.component';
 
 export const SummonResultComponent = ({ pokemonSummoned }) => {

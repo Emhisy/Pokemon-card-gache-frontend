@@ -1,18 +1,20 @@
-export { CardOwnedComponent } from './cards_own.component';
-export { CardComponent } from './card.component';
-export { ConnectionComponent } from './connection.component';
-export { HeaderComponent } from './header.component';
-export { LadderComponent } from './ladder.component';
-export { MainComponent } from './main.component';
-export { CardsPullButtonComponent } from './cards_pull_button.component';
-export { CardsPullResultComponent } from './cards_pull_result.component';
-export { TimerComponent } from './timer.component';
-export { HeaderMobileComponent } from './header.mobile.component';
-export { MovingPokemonComponent } from './moving_pokemon.component';
-export { SummonAnimationComponent as VideoPlayer } from './summun_animation.component';
-export { SummonPokemonButtonComponent } from './summon_pokemon_button.component';
-export { PokemonComponent } from './pokemon.component';
-export { PokemonDetail } from './pokemon_detail.component';
-export { SummonResultComponent } from './summon_result.component';
-export { SummonAnimationComponent } from './summun_animation.component';
-export { LoadingComponent } from './loading.component';
+export { CardComponent } from './card/card.component';
+export { HeaderComponent } from './global/header.component';
+export { HeaderMobileComponent } from './global/header.mobile.component';
+export { LoadingComponent } from './global/loading.component';
+export { TimerComponent } from './global/timer.component';
+export { ConnectionComponent } from './home/connection.component';
+export { LadderComponent } from './home/ladder.component';
+export { MainComponent } from './home/main.component';
+export { CardOwnedComponent } from './my_cards/cards_own.component';
+export { CardsPullButtonComponent } from './my_cards/cards_pull_button.component';
+export { CardsPullResultComponent } from './my_cards/cards_pull_result.component';
+export { PokemonComponent } from './my_pokemons/pokemon.component';
+export { SummonPokemonButtonComponent } from './my_pokemons/summon_pokemon_button.component';
+export { SummonResultComponent } from './my_pokemons/summon_result.component';
+export {
+    SummonAnimationComponent,
+    SummonAnimationComponent as VideoPlayer,
+} from './my_pokemons/summun_animation.component';
+export { MovingPokemonComponent } from './pokemon/moving_pokemon.component';
+export { PokemonDetail } from './pokemon/pokemon_detail.component';

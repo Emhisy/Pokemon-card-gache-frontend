@@ -5,8 +5,8 @@ import {
     LadderComponent,
     LoadingComponent,
     TimerComponent,
-} from '../components/index';
-import { drawCardUtil, getLadder } from '../util/index';
+} from '../index';
+import { drawCardUtil, getLadder } from '../../util/index';
 
 export const MainComponent = ({ isConnected }) => {
     const pullTimer = parseInt(localStorage.getItem('pullTimer'));

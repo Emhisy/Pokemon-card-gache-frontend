@@ -1,6 +1,6 @@
-import { useEffect, useState, useCallback } from 'react';
-import { CardComponent } from './';
-import { getCardsOwnUtil } from '../util';
+import { useCallback, useEffect, useState } from 'react';
+import { CardComponent } from '..';
+import { getCardsOwnUtil } from '../../util';
 
 export const CardOwnedComponent = () => {
     const [results, setResults] = useState([]);
