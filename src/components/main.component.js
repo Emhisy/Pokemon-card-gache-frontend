@@ -1,13 +1,12 @@
-import { useEffect } from 'react';
-import { getLadder, drawCardUtil } from '../util/index';
+import { useEffect, useState } from 'react';
 import {
-    LadderComponent,
-    TimerComponent,
     CardsPullButtonComponent,
     CardsPullResultComponent,
+    LadderComponent,
     LoadingComponent,
+    TimerComponent,
 } from '../components/index';
-import { useState } from 'react';
+import { drawCardUtil, getLadder } from '../util/index';
 
 export const MainComponent = ({ isConnected }) => {
     const pullTimer = parseInt(localStorage.getItem('pullTimer'));

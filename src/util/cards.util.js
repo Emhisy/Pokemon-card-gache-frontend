@@ -1,7 +1,7 @@
 import { getDataFromBackend } from '.';
 
 const drawCardUtil = async () => {
-    const response = await getDataFromBackend('/invocation', {}, 'POST', true);
+    const response = await getDataFromBackend('/cards/pull', {}, 'POST', true);
     return await response;
 };
 
@@ -16,7 +16,12 @@ const getCardsOwnUtil = async (offset = 0) => {
 };
 
 const getLadder = async () => {
-    const response = await getDataFromBackend('/ladder', {}, 'GET', true);
+    const response = await getDataFromBackend(
+        '/cards/pull/latest',
+        {},
+        'GET',
+        true
+    );
     return await response;
 };
 

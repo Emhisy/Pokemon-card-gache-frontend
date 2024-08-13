@@ -2,14 +2,19 @@ import { getDataFromBackend } from '.';
 
 const summonPokemonUtil = async () => {
     localStorage.setItem('lastTimeSummon', Math.floor(Date.now() / 1000));
-    const response = await getDataFromBackend('/summon', {}, 'POST', true);
+    const response = await getDataFromBackend(
+        '/pokemons/summon',
+        {},
+        'POST',
+        true
+    );
     return await response;
 };
 
-const keepPokemonUtil = async () => {
+const keepPokemonUtil = async (pokemonIdToKeep, pokemonIdToReplace = null) => {
     const response = await getDataFromBackend(
-        '/users/pokemon/keep',
-        {},
+        '/users/pokemons/keep',
+        { pokemonIdToKeep, pokemonIdToReplace },
         'POST',
         true
     );
@@ -18,7 +23,7 @@ const keepPokemonUtil = async () => {
 
 const getPokemonUtil = async () => {
     const response = await getDataFromBackend(
-        '/users/pokemon',
+        '/users/pokemons',
         {},
         'GET',
         true
@@ -26,4 +31,4 @@ const getPokemonUtil = async () => {
     return await response;
 };
 
-export { summonPokemonUtil, keepPokemonUtil, getPokemonUtil };
+export { getPokemonUtil, keepPokemonUtil, summonPokemonUtil };

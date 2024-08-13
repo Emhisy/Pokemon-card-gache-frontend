@@ -1,17 +1,16 @@
-import './App.css';
 import { useEffect, useState } from 'react';
+import './App.css';
 import {
-    MovingPokemonComponent,
     CardOwnedComponent,
     ConnectionComponent,
     HeaderComponent,
-    MainComponent,
-    VideoPlayer,
-    PokemonComponent,
     LoadingComponent,
+    MainComponent,
+    MovingPokemonComponent,
+    PokemonComponent,
 } from './components';
-import { getConnect } from './util';
 import { getPokemonUtil } from './util';
+import { connect } from './util/connection.util';
 
 function App() {
     const [pokemon, setPokemon] = useState({});
@@ -21,7 +20,8 @@ function App() {
 
     useEffect(() => {
         const loadInformation = async () => {
-            const response = await getConnect();
+            const response = await connect();
+            console.log(response);
             setIsConnected(response);
             setIsLoading(false);
 

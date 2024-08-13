@@ -4,7 +4,7 @@ import { SummonAnimationComponent } from './summun_animation.component';
 
 export const SummonResultComponent = ({ pokemonSummoned }) => {
     const handleKeepClick = async () => {
-        await keepPokemonUtil();
+        await keepPokemonUtil(pokemonSummoned.id);
         window.location.reload();
     };
     return (
@@ -20,7 +20,7 @@ export const SummonResultComponent = ({ pokemonSummoned }) => {
 
                 <ShinyStarComponent isShiny={pokemonSummoned.isShiny} />
                 <img
-                    src={pokemonSummoned.image}
+                    src={pokemonSummoned.artwork}
                     alt="full"
                     className="w-64 h-auto mb-4 border-4 border-gray-300 bg-gray-100 shadow-lg rounded-lg"
                 />

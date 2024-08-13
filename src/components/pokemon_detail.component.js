@@ -26,7 +26,7 @@ export const PokemonDetail = ({ pokemon }) => {
             </div>
             <ShinyStarComponent isShiny={pokemon.isShiny} />
             <img
-                src={pokemon.image}
+                src={pokemon.artwork}
                 alt="full"
                 className="w-64 h-auto mb-4 border-4 border-gray-300 bg-gray-100 shadow-lg rounded-lg"
             />

@@ -5,7 +5,7 @@ export const CardsPullResultComponent = ({ results }) => {
         cards = cards.sort(() => Math.random() - 0.5);
         return cards.map((card, index) => (
             <div className="m-12 " key={index}>
-                <CardComponent card={card} CardRarity={card.rarity} />
+                <CardComponent card={card} />
             </div>
         ));
     };

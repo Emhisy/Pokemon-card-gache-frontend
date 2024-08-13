@@ -122,7 +122,7 @@ export function CardComponent({ card, flipped = true }) {
                     <div className="card__image pointer-events-none">
                         <img
                             className="pointer-events-none"
-                            src={card.largeImage}
+                            src={card.largeImageUrl}
                             alt="front"
                         />
                     </div>

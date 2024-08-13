@@ -20,7 +20,7 @@ export const MovingPokemonComponent = ({ pokemon }) => {
     const img =
         JSON.parse(localStorage.getItem('sprite')) ?? true
             ? pokemon.sprite
-            : pokemon.image;
+            : pokemon.artwork;
 
     const refDiv = useRef(null);
     const [position, setPosition] = useState([
