@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export const SummonAnimationComponent = ({ status, isShiny }) => {
     const [isVisible, setIsVisible] = useState(true);
@@ -33,7 +33,7 @@ export const SummonAnimationComponent = ({ status, isShiny }) => {
                 videoRef.current.removeEventListener('ended', handleVideoEnded);
             }
         };
-    }, []);
+    }, [status, isShiny]);
 
     const handleVideoEnded = () => {
         setIsVisible(false);

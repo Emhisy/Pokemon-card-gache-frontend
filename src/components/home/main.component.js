@@ -1,70 +1,55 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { drawCardUtil, summonPokemonUtil } from '../../util/index';
 import {
-    CardsPullButtonComponent,
     CardsPullResultComponent,
-    LadderComponent,
     LoadingComponent,
-    TimerComponent,
+    SummonResultComponent,
 } from '../index';
-import { drawCardUtil, getLadder } from '../../util/index';
+import { CarouselComponent } from './carousel.component';
 
-export const MainComponent = ({ isConnected }) => {
-    const pullTimer = parseInt(localStorage.getItem('pullTimer'));
-    const lastTimePull = parseInt(localStorage.getItem('lastTimePull'), 10);
-    const isTooSoon = pullTimer >= Math.floor(Date.now() / 1000) - lastTimePull;
-    const [results, setResults] = useState([]);
-    const [ladder, setLadder] = useState([]);
+export const MainComponent = () => {
+    const [result, setResult] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [pokemonSummoned, setPokemonSummoned] = useState({});
+    const [cardPulled, setCardPulled] = useState({});
 
-    useEffect(() => {
-        if (isConnected) {
-            const loadInformation = async () => {
-                setLadder(await getLadder());
-            };
-            loadInformation();
-        }
-    }, [isConnected]);
-
-    const handleInvocationClick = async () => {
+    const handlePullClick = async () => {
+        setResult('pull');
         setIsLoading(true);
-        setResults(await drawCardUtil());
+        setCardPulled(await drawCardUtil());
         setIsLoading(false);
-
-        // localStorage.setItem('lastTimePull', Math.floor(Date.now() / 1000));
     };
 
-    if (isTooSoon) {
+    const handleSummonClick = async () => {
+        setResult('summon');
+        console.log('in');
+        setIsLoading(true);
+        setPokemonSummoned(await summonPokemonUtil());
+        setIsLoading(false);
+    };
+
+    if (result === '') {
         return (
             <>
-                <TimerComponent endTimestamp={lastTimePull + pullTimer} />
-                <div>
-                    <LadderComponent results={ladder} />
-                </div>
+                <CarouselComponent
+                    handlePullClick={handlePullClick}
+                    handleSummonClick={handleSummonClick}
+                />
             </>
         );
     }
 
-    if (!results.length) {
-        return (
-            <>
-                <div className="pt-20">
-                    {isLoading ? (
-                        <LoadingComponent />
-                    ) : (
-                        <CardsPullButtonComponent
-                            onClick={handleInvocationClick}
-                        />
-                    )}
-                </div>
-                <div>
-                    <LadderComponent results={ladder} />
-                </div>
-            </>
-        );
-    } else {
+    if (result === 'pull') {
         if (isLoading) {
             return <LoadingComponent />;
         }
-        return <CardsPullResultComponent results={results} />;
+        return <CardsPullResultComponent results={cardPulled} />;
+    }
+
+    if (result === 'summon') {
+        if (isLoading) {
+            return <LoadingComponent />;
+        }
+        return <SummonResultComponent pokemonSummoned={pokemonSummoned} />;
     }
 };

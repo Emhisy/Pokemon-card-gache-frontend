@@ -4,15 +4,15 @@ import {
     CardOwnedComponent,
     ConnectionComponent,
     HeaderComponent,
+    LadderComponent,
     LoadingComponent,
     MainComponent,
-    MovingPokemonComponent,
     PokemonComponent,
 } from './components';
 import { getPokemonUtil, loginToBackend } from './util';
 
 function App() {
-    const [pokemon, setPokemon] = useState({});
+    const [pokemons, setPokemons] = useState({});
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [header, setHeader] = useState('main');
@@ -20,12 +20,11 @@ function App() {
     useEffect(() => {
         const loadInformation = async () => {
             const response = await loginToBackend();
-            console.log(response);
             setIsConnected(response);
             setIsLoading(false);
 
             if (response) {
-                setPokemon(await getPokemonUtil());
+                setPokemons(await getPokemonUtil());
             }
         };
         loadInformation();
@@ -47,12 +46,12 @@ function App() {
                     setIsLoading={isConnected}
                     isConnected={isConnected}
                 />
-                {Object.keys(pokemon).length &&
+                {/* {Object.keys(pokemon).length &&
                 (JSON.parse(localStorage.getItem('walking')) ?? true) ? (
                     <MovingPokemonComponent pokemon={pokemon} />
                 ) : (
                     ''
-                )}
+                )} */}
             </>
         );
     if (header === 'my_cards')
@@ -66,7 +65,17 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <PokemonComponent isConnected={isConnected} pokemon={pokemon} />
+                <PokemonComponent
+                    isConnected={isConnected}
+                    pokemons={pokemons}
+                />
+            </>
+        );
+    if (header === 'ladders')
+        return (
+            <>
+                <HeaderComponent setHeader={setHeader} />
+                <LadderComponent />
             </>
         );
 }
