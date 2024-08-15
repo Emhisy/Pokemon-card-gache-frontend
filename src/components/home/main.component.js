@@ -7,7 +7,7 @@ import {
 } from '../index';
 import { CarouselComponent } from './carousel.component';
 
-export const MainComponent = ({ pokemons }) => {
+export const MainComponent = ({ pokemons, setHeader }) => {
     const [result, setResult] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [pokemonSummoned, setPokemonSummoned] = useState({});
@@ -32,6 +32,7 @@ export const MainComponent = ({ pokemons }) => {
             <CarouselComponent
                 handlePullClick={handlePullClick}
                 handleSummonClick={handleSummonClick}
+                setHeader={setHeader}
             />
         );
     }

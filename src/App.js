@@ -8,6 +8,7 @@ import {
     LoadingComponent,
     MainComponent,
 } from './components';
+import { CardsSetComponent } from './components/home/cards_set.component';
 import { PokemonTeamComponent } from './components/my_pokemons/pokemon_team.component';
 import { getPokemonUtil, loginToBackend } from './util';
 
@@ -42,13 +43,7 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <MainComponent pokemons={pokemons} />
-                {/* {Object.keys(pokemon).length &&
-                (JSON.parse(localStorage.getItem('walking')) ?? true) ? (
-                    <MovingPokemonComponent pokemon={pokemon} />
-                ) : (
-                    ''
-                )} */}
+                <MainComponent pokemons={pokemons} setHeader={setHeader} />
             </>
         );
     if (header === 'my_cards')
@@ -70,6 +65,13 @@ function App() {
             <>
                 <HeaderComponent setHeader={setHeader} />
                 <LadderComponent />
+            </>
+        );
+    if (header === 'cards_set')
+        return (
+            <>
+                <HeaderComponent setHeader={setHeader} />
+                <CardsSetComponent />
             </>
         );
 }
