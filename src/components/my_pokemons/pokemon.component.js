@@ -6,7 +6,7 @@ export const PokemonComponent = ({ pokemon }) => {
     };
 
     return (
-        <div className="w-72 m-4">
+        <div className="w-72">
             <div
                 className={`relative p-5 min-h-[260px] w-full rounded-lg flex flex-col items-start layout-0 type-${pokemon.types[0]}`}
             >
