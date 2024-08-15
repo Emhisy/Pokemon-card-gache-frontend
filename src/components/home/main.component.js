@@ -7,7 +7,7 @@ import {
 } from '../index';
 import { CarouselComponent } from './carousel.component';
 
-export const MainComponent = () => {
+export const MainComponent = ({ pokemons }) => {
     const [result, setResult] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [pokemonSummoned, setPokemonSummoned] = useState({});
@@ -22,7 +22,6 @@ export const MainComponent = () => {
 
     const handleSummonClick = async () => {
         setResult('summon');
-        console.log('in');
         setIsLoading(true);
         setPokemonSummoned(await summonPokemonUtil());
         setIsLoading(false);
@@ -30,12 +29,10 @@ export const MainComponent = () => {
 
     if (result === '') {
         return (
-            <>
-                <CarouselComponent
-                    handlePullClick={handlePullClick}
-                    handleSummonClick={handleSummonClick}
-                />
-            </>
+            <CarouselComponent
+                handlePullClick={handlePullClick}
+                handleSummonClick={handleSummonClick}
+            />
         );
     }
 
@@ -50,6 +47,11 @@ export const MainComponent = () => {
         if (isLoading) {
             return <LoadingComponent />;
         }
-        return <SummonResultComponent pokemonSummoned={pokemonSummoned} />;
+        return (
+            <SummonResultComponent
+                pokemonSummoned={pokemonSummoned}
+                pokemons={pokemons}
+            />
+        );
     }
 };

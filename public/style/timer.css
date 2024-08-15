@@ -61,7 +61,7 @@
 }
 
 .category-1,
-.type-unknown {
+.type-normal {
     background-color: var(--type__color-1);
     box-shadow: 0 15px 15px -14px var(--type__color-1);
 }

@@ -42,13 +42,13 @@ export const SummonAnimationComponent = ({ status, isShiny }) => {
     return (
         <>
             {isVisible && (
-                <div className="video-container">
+                <div className="fixed inset-0 z-[100] overflow-hidden bg-black">
                     <video
                         ref={videoRef}
                         autoPlay
                         muted
                         onEnded={handleVideoEnded}
-                        className="video-player"
+                        className="absolute inset-0 h-full w-full object-cover"
                     >
                         <source src={source} type="video/mp4" />
                         Your browser does not support the video tag.

@@ -7,8 +7,8 @@ import {
     LadderComponent,
     LoadingComponent,
     MainComponent,
-    PokemonComponent,
 } from './components';
+import { PokemonTeamComponent } from './components/my_pokemons/pokemon_team.component';
 import { getPokemonUtil, loginToBackend } from './util';
 
 function App() {
@@ -42,10 +42,7 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <MainComponent
-                    setIsLoading={isConnected}
-                    isConnected={isConnected}
-                />
+                <MainComponent pokemons={pokemons} />
                 {/* {Object.keys(pokemon).length &&
                 (JSON.parse(localStorage.getItem('walking')) ?? true) ? (
                     <MovingPokemonComponent pokemon={pokemon} />
@@ -65,10 +62,7 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <PokemonComponent
-                    isConnected={isConnected}
-                    pokemons={pokemons}
-                />
+                <PokemonTeamComponent pokemons={pokemons} />
             </>
         );
     if (header === 'ladders')

@@ -36,7 +36,7 @@ export const CardOwnedComponent = () => {
     // Format results for rendering
     const formatResults = (cards) => {
         return cards.map((card, index) => (
-            <div className="m-12 " key={index}>
+            <div className="mb-12 " key={index}>
                 <CardComponent card={card} flipped={false} />
             </div>
         ));
@@ -44,8 +44,8 @@ export const CardOwnedComponent = () => {
 
     return (
         <>
-            <div className="flex justify-center items-center min-h-screen p-4 ">
-                <div className="flex flex-wrap gap-6 justify-center mt-10">
+            <div className="flex justify-center items-center min-h-screen sm:pt-20 sm:mt-0 mt-4">
+                <div className="flex flex-wrap gap-6 justify-center">
                     {formatResults(results)}
                 </div>
             </div>

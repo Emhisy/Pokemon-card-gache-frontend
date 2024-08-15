@@ -38,7 +38,7 @@ const TimerComponent = ({ endTimestamp }) => {
         });
 
         return () => clearInterval(timer);
-    }, [endTimestamp]);
+    }, []);
 
     const padWithZero = (number) => {
         return number.toString().padStart(2, '0');

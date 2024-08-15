@@ -37,44 +37,37 @@ export const CarouselComponent = ({ handlePullClick, handleSummonClick }) => {
         },
     ];
     return (
-        <>
-            <ul
-                className="mb-5 flex list-none flex-row flex-wrap border-b-0 ps-0 pt-20"
-                role="tablist"
-            >
-                {tabs.map((tab, index) => (
-                    <li role="presentation" key={tab.id}>
-                        <div
-                            className={`my-2 mx-2 rounded-lg px-7 pb-3.5 pt-4 text-xs font-medium uppercase cursor-pointer bg-white ${
-                                current === index ? 'bg-blue-300' : ''
-                            } `}
-                            aria-selected={current === index}
-                            onClick={() => setCurrent(index)}
-                        >
-                            {tab.label}
-                        </div>
-                    </li>
-                ))}
-            </ul>
-
-            <div className="mb-6">
+        <div className=" mx-auto sm:pt-20 sm:mt-0 mt-4 main-w ">
+            <div className="mb-5 flex flex-row">
                 {tabs.map((tab, index) => (
                     <div
                         key={tab.id}
-                        className={`hidden opacity-0 transition-opacity duration-150 ease-linear ${
-                            current === index
-                                ? 'data-[twe-tab-active]:block opacity-100'
-                                : ''
-                        }`}
-                        id={tab.id}
-                        role="tabpanel"
-                        aria-labelledby={`${tab.id}-tab`}
-                        data-twe-tab-active={current === index}
+                        className={`mx-2 rounded-lg px-7 py-4 text-xs font-medium uppercase cursor-pointer ${
+                            current === index ? 'bg-blue-300' : 'bg-white'
+                        } `}
+                        aria-selected={current === index}
+                        onClick={() => setCurrent(index)}
                     >
-                        <div className="">{tab.content}</div>
+                        {tab.label}
                     </div>
                 ))}
             </div>
-        </>
+
+            <div>
+                {tabs.map((tab, index) => (
+                    <div
+                        key={tab.id}
+                        className={`hidden ${
+                            current === index
+                                ? 'data-[twe-tab-active]:block'
+                                : ''
+                        }`}
+                        data-twe-tab-active={current === index}
+                    >
+                        {tab.content}
+                    </div>
+                ))}
+            </div>
+        </div>
     );
 };

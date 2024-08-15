@@ -17,7 +17,7 @@ const LadderComponent = () => {
     const formatResults = (results) => {
         return results.map((card, index) => {
             return (
-                <div className="m-12 " key={index}>
+                <div className="p-12 " key={index}>
                     <div
                         className="mb-12 py-2 px-6 bg-white text-xl text-gray-800 font-bold rounded border-b-2 border-green-500  shadow-md items-center font-space-mono"
                         id="username"
