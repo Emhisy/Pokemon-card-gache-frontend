@@ -1,4 +1,4 @@
-import { getDataFromBackend } from '.';
+import { getDataFromBackend } from './';
 
 const summonPokemonUtil = async () => {
     localStorage.setItem('lastTimeSummon', Math.floor(Date.now() / 1000));
@@ -11,10 +11,10 @@ const summonPokemonUtil = async () => {
     return await response;
 };
 
-const keepPokemonUtil = async (pokemonIdToKeep, pokemonIdToReplace = null) => {
+const keepPokemonUtil = async (data) => {
     const response = await getDataFromBackend(
-        '/users/pokemons/keep',
-        { pokemonIdToKeep, pokemonIdToReplace },
+        '/users/pokemons/pending/action',
+        data,
         'POST',
         true
     );

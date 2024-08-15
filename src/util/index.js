@@ -1,8 +1,8 @@
 export { getDataFromBackend } from './backend_call.util';
-export { getConnect } from './connection.util';
 export { drawCardUtil, getCardsOwnUtil, getLadder } from './cards.util';
+export { discordRedirect, loginToBackend } from './connection.util';
 export {
-    summonPokemonUtil,
-    keepPokemonUtil,
     getPokemonUtil,
+    keepPokemonUtil,
+    summonPokemonUtil,
 } from './pokemon.util';

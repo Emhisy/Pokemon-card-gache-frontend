@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 export const HeaderMobileComponent = ({ setHeader }) => {
     const handleDisconnectClick = () => {
         localStorage.clear();

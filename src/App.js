@@ -4,29 +4,27 @@ import {
     CardOwnedComponent,
     ConnectionComponent,
     HeaderComponent,
+    LadderComponent,
     LoadingComponent,
     MainComponent,
-    MovingPokemonComponent,
-    PokemonComponent,
 } from './components';
-import { getPokemonUtil } from './util';
-import { connect } from './util/connection.util';
+import { PokemonTeamComponent } from './components/my_pokemons/pokemon_team.component';
+import { getPokemonUtil, loginToBackend } from './util';
 
 function App() {
-    const [pokemon, setPokemon] = useState({});
+    const [pokemons, setPokemons] = useState({});
     const [isConnected, setIsConnected] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [header, setHeader] = useState('main');
 
     useEffect(() => {
         const loadInformation = async () => {
-            const response = await connect();
-            console.log(response);
+            const response = await loginToBackend();
             setIsConnected(response);
             setIsLoading(false);
 
             if (response) {
-                setPokemon(await getPokemonUtil());
+                setPokemons(await getPokemonUtil());
             }
         };
         loadInformation();
@@ -44,16 +42,13 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <MainComponent
-                    setIsLoading={isConnected}
-                    isConnected={isConnected}
-                />
-                {Object.keys(pokemon).length &&
+                <MainComponent pokemons={pokemons} />
+                {/* {Object.keys(pokemon).length &&
                 (JSON.parse(localStorage.getItem('walking')) ?? true) ? (
                     <MovingPokemonComponent pokemon={pokemon} />
                 ) : (
                     ''
-                )}
+                )} */}
             </>
         );
     if (header === 'my_cards')
@@ -67,7 +62,14 @@ function App() {
         return (
             <>
                 <HeaderComponent setHeader={setHeader} />
-                <PokemonComponent isConnected={isConnected} pokemon={pokemon} />
+                <PokemonTeamComponent pokemons={pokemons} />
+            </>
+        );
+    if (header === 'ladders')
+        return (
+            <>
+                <HeaderComponent setHeader={setHeader} />
+                <LadderComponent />
             </>
         );
 }

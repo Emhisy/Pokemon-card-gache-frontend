@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const TimerComponent = ({ endTimestamp }) => {
     const calculateTimeLeft = () => {
@@ -38,7 +38,7 @@ const TimerComponent = ({ endTimestamp }) => {
         });
 
         return () => clearInterval(timer);
-    }, [endTimestamp]);
+    }, []);
 
     const padWithZero = (number) => {
         return number.toString().padStart(2, '0');
@@ -58,10 +58,7 @@ const TimerComponent = ({ endTimestamp }) => {
     ));
 
     return (
-        <div
-            id="clock"
-            className="flex items-center justify-center min-h-screen"
-        >
+        <div id="clock" className="flex items-center justify-center">
             <div className="flex flex-wrap justify-center">
                 {timerComponents.length ? (
                     timerComponents

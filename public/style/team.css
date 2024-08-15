@@ -1,0 +1,133 @@
+:root {
+    --overlay-1: url("data:image/svg+xml,%3Csvg height='269' viewBox='0 0 185 269' width='185' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m-114.855291-72c305.58508 203.723387 377.351273 359.988485 215.298579 468.795294-162.0526941 108.806809-312.286032 99.546655-450.700012-27.780462v-441.014832z' fill='%23fff' fill-rule='evenodd' opacity='.1' transform='translate(0 -11)'/%3E%3C/svg%3E");
+    --overlay-2: url("data:image/svg+xml,%3Csvg height='280' viewBox='0 0 300 280' width='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m-2.38494705 337.563443c60.68663765 0 295.33626905 71.763829 321.61635705 0 26.244046-71.665407-142.731895-286.8169658-142.731895-347.374614 0-121.198464-57.594417-91.52385-178.88446205-91.52385-121.29004495 0-219.61505295 98.2507675-219.61505295 219.449232 0 121.198464 98.325008 219.449232 219.61505295 219.449232z' fill='%23fff' fill-rule='evenodd' opacity='.1'/%3E%3C/svg%3E");
+
+    --base__color-1: #222222;
+    --base__color-2: #fff;
+    --base__color-3: #e6234a;
+    --base__color-4: #f8f8f8;
+    --base__color-5: #2176ff;
+    --base__color-6: #e5e5e5;
+    --base__color-7: #06d6a0;
+}
+
+#team {
+    font-size: 110px;
+    line-height: 100px;
+    font-weight: 800;
+    font-family: 'Space Mono';
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#team .overlay {
+    transition: all 0.3s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+}
+
+#team .id-block {
+    transition: all 0.3s ease-in-out;
+    position: absolute;
+    z-index: 2;
+    left: -42px;
+    top: 35%;
+    font-size: 110px;
+    line-height: 100px;
+    font-weight: 800;
+    font-family: 'Space Mono', monospace;
+    color: transparentize(var(--base__color-2), 0.7) !important;
+    -webkit-font-smoothing: antialiased;
+    backface-visibility: hidden;
+    -webkit-filter: blur(0);
+}
+
+#team .overlay::after,
+#team .overlay::before {
+    transition: all 0.3s ease-in-out;
+    content: '';
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    background-repeat: none;
+    background-size: cover;
+    -webkit-font-smoothing: antialiased;
+    backface-visibility: hidden;
+    -webkit-filter: blur(0);
+}
+#team .overlay::before {
+    width: 100%;
+    height: 100%;
+    background-image: var(--overlay-1);
+}
+
+#team .overlay::after {
+    width: 100%;
+    height: 100%;
+    background-image: var(--overlay-2);
+}
+
+#team .pokemon-element-teaser {
+    min-height: 260px;
+    width: 100%;
+    position: relative;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s ease-in-out;
+}
+
+#team .teaser-top-block {
+    padding: 10px 0 0 20px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s ease-in-out;
+}
+
+#team .teaser-image-block {
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    z-index: 3;
+    left: 0;
+    bottom: -60px;
+    width: 180px;
+    img {
+        width: 100%;
+        -webkit-font-smoothing: antialiased;
+        backface-visibility: hidden;
+        -webkit-filter: blur(0);
+    }
+}
+
+#team .name {
+    text-transform: capitalize;
+    color: var(--base__color-2);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 24px;
+    margin-bottom: 10px;
+}
+
+#team .tag {
+    text-transform: capitalize;
+    border-radius: 4px;
+    width: auto;
+    padding: 4px 8px;
+    background-color: transparentize(var(--base__color-2), 0.8);
+    color: var(--base__color-2);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 12px;
+}

@@ -1,6 +1,6 @@
 export const ShinyStarComponent = ({ isShiny }) => {
     return (
-        <div className="bg-white items-center mb-12 py-2 px-6 rounded ">
+        <div className="">
             {isShiny ? (
                 <svg
                     height="1.25rem"

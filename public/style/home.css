@@ -23,10 +23,19 @@ body {
     src: url('/font/SpaceMono-Regular.ttf');
 }
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
+.main-w {
+    max-width: 90vw;
 }
+
+@media only screen and (min-width: 600px) {
+    .main-w {
+        max-width: 80vw;
+    }
+}
+@media only screen and (min-width: 768px) {
+    .main-w {
+        max-width: 70vw;
+    }
+}
+
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
