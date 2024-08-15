@@ -24,3 +24,8 @@ export const getLadder = async () => {
     );
     return await response;
 };
+
+export const getCardSet = async (data) => {
+    const response = await getDataFromBackend('/cards/set', data, 'GET', true);
+    return await response;
+};

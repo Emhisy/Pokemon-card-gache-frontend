@@ -3,7 +3,11 @@ import { TimerComponent } from '../global/timer.component';
 import { CardsPullButtonComponent } from '../my_cards/cards_pull_button.component';
 import { SummonPokemonButtonComponent } from '../my_pokemons/summon_pokemon_button.component';
 
-export const CarouselComponent = ({ handlePullClick, handleSummonClick }) => {
+export const CarouselComponent = ({
+    handlePullClick,
+    handleSummonClick,
+    setHeader,
+}) => {
     const [current, setCurrent] = useState(0);
 
     const summonTimer = parseInt(localStorage.getItem('summonTimer'));
@@ -21,7 +25,10 @@ export const CarouselComponent = ({ handlePullClick, handleSummonClick }) => {
             id: 'tabs-home',
             label: 'Booster',
             content: !isTooSoonToPull ? (
-                <CardsPullButtonComponent onClick={handlePullClick} />
+                <CardsPullButtonComponent
+                    onClick={handlePullClick}
+                    setHeader={setHeader}
+                />
             ) : (
                 <TimerComponent endTimestamp={lastTimePull + pullTimer} />
             ),
@@ -36,6 +43,7 @@ export const CarouselComponent = ({ handlePullClick, handleSummonClick }) => {
             ),
         },
     ];
+
     return (
         <div className=" mx-auto sm:pt-20 sm:mt-0 mt-4 main-w ">
             <div className="mb-5 flex flex-row">

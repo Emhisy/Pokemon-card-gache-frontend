@@ -33,20 +33,15 @@ export const CardOwnedComponent = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, [isLoading]);
 
-    // Format results for rendering
-    const formatResults = (cards) => {
-        return cards.map((card, index) => (
-            <div className="mb-12 " key={index}>
-                <CardComponent card={card} flipped={false} />
-            </div>
-        ));
-    };
-
     return (
         <>
             <div className="flex justify-center items-center min-h-screen sm:pt-20 sm:mt-0 mt-4">
                 <div className="flex flex-wrap gap-6 justify-center">
-                    {formatResults(results)}
+                    {results.map((card, index) => (
+                        <div className="mb-12 " key={index}>
+                            <CardComponent card={card} flipped={false} />
+                        </div>
+                    ))}
                 </div>
             </div>
         </>
