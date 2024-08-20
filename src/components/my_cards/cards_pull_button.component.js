@@ -1,19 +1,14 @@
+import { ButtonComponent } from '../global/button.component';
+
 export const CardsPullButtonComponent = ({ onClick, setHeader }) => {
-    return (
-        <div className="main-w mx-auto flex flex-col items-center justify-center">
-            <img
-                src={'/img/banner/sv4pt5.jpg'}
-                alt="summon"
-                onClick={() => setHeader('cards_set')}
-            />
-            <div className="flex flex-col justify-center items-center mt-4">
-                <button
-                    className="py-2 px-6 bg-white text-4xl text-gray-800 font-bold rounded border-b-2 border-green-500 hover:border-green-600 hover:bg-green-500 hover:text-white shadow-md inline-flex items-center font-space-mono"
-                    onClick={onClick}
-                >
-                    <span>Ouverture Booster</span>
-                </button>
-            </div>
-        </div>
-    );
+  return (
+    <div className="main-w mx-auto flex flex-col items-center justify-center">
+      <img
+        src={`/img/banner/${localStorage.getItem('setId')}.jpg`}
+        alt="summon"
+        onClick={() => setHeader('cards_set')}
+      />
+      <ButtonComponent onClick={onClick} label="Ouverture Booster" />
+    </div>
+  );
 };
