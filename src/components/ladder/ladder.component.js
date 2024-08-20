@@ -21,8 +21,8 @@ const LadderComponent = () => {
 
     return (
         <>
-            <div className="flex justify-center items-center min-h-screen ">
-                <div className="flex flex-wrap gap-6 justify-center">
+            <div className="mx-auto min-h-screen main-w sm:py-20 pb-28 pt-3">
+                <div className="flex flex-row gap-y-20 flex-wrap justify-around items-center py-2 md:py-14 rounded-2xl">
                     {ladder.map((card, index) => (
                         <UserCardComponent key={index} card={card} />
                     ))}

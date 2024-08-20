@@ -1,41 +1,70 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background-image: url('/img/background.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  background-image: url('/img/background.png');
+  /* background-color: rgb(14 165 233); */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 @font-face {
-    font-family: 'Space Mono';
-    src: url('/font/SpaceMono-Regular.ttf');
+  font-family: 'Space Mono';
+  src: url('/font/SpaceMono-Regular.ttf');
 }
 
 .main-w {
-    max-width: 90vw;
+  max-width: 90vw;
 }
 
-@media only screen and (min-width: 600px) {
-    .main-w {
-        max-width: 80vw;
-    }
+/* sm */
+@media only screen and (min-width: 640px) {
+  .main-w {
+    max-width: 80vw;
+  }
 }
+
+/* md */
 @media only screen and (min-width: 768px) {
-    .main-w {
-        max-width: 70vw;
-    }
+  /* .main-w {
+    max-width: 70vw;
+  } */
+}
+
+/* lg */
+@media only screen and (min-width: 1024px) {
+  .main-w {
+    max-width: 70vw;
+  }
+}
+
+/* 2xl */
+@media only screen and (min-width: 1536px) {
+  .main-w {
+    /* max-width: 50vw; */
+  }
 }
 
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+.hover\:w-full:hover {
+  width: 100%;
+}
+.group:hover .group-hover\:w-full {
+  width: 100%;
+}
+.group:hover .group-hover\:inline-block {
+  display: inline-block;
+}
+.group:hover .group-hover\:flex-grow {
+  flex-grow: 1;
+}

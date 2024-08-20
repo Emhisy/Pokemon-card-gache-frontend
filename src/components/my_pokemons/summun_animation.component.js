@@ -6,6 +6,8 @@ export const SummonAnimationComponent = ({ status, isShiny }) => {
     const videoRef = useRef(null);
 
     useEffect(() => {
+        const videoElement = videoRef.current;
+
         switch (`${isShiny ? 'shiny' : ''} ${status}`) {
             case ' fabulous':
             case ' legendary':
@@ -29,8 +31,8 @@ export const SummonAnimationComponent = ({ status, isShiny }) => {
         }
 
         return () => {
-            if (videoRef.current) {
-                videoRef.current.removeEventListener('ended', handleVideoEnded);
+            if (videoElement) {
+                videoElement.removeEventListener('ended', handleVideoEnded);
             }
         };
     }, [status, isShiny]);

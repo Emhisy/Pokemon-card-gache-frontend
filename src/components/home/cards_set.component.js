@@ -33,15 +33,6 @@ export const CardsSetComponent = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, [isLoading]);
 
-    const getRarities = () => {
-        let rarities = [];
-        for (const card of cardsSet) {
-            if (!rarities.includes(card.rarity)) {
-                rarities.push(card.rarity);
-            }
-        }
-    };
-
     return (
         <>
             <div className="flex justify-center items-center min-h-screen sm:pt-20 sm:mt-0 mt-4">
