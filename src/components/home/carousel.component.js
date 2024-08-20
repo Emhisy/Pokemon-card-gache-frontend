@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ButtonComponent } from '../global/button.component';
 import { TimerComponent } from '../global/timer.component';
 import { CardsPullButtonComponent } from '../my_cards/cards_pull_button.component';
 import { SummonPokemonButtonComponent } from '../my_pokemons/summon_pokemon_button.component';
@@ -31,12 +32,15 @@ export const CarouselComponent = ({
         />
       ),
       content: !isTooSoonToPull ? (
-        <CardsPullButtonComponent
-          onClick={handlePullClick}
-          setHeader={setHeader}
-        />
+        <CardsPullButtonComponent onClick={handlePullClick} />
       ) : (
-        <TimerComponent endTimestamp={lastTimePull + pullTimer} />
+        <>
+          <ButtonComponent
+            onClick={() => setHeader('cards_set')}
+            label={'voir le set'}
+          />
+          <TimerComponent endTimestamp={lastTimePull + pullTimer} />
+        </>
       ),
     },
     {
