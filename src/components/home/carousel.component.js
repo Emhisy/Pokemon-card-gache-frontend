@@ -34,13 +34,13 @@ export const CarouselComponent = ({
       content: !isTooSoonToPull ? (
         <CardsPullButtonComponent onClick={handlePullClick} />
       ) : (
-        <>
+        <div>
           <ButtonComponent
             onClick={() => setHeader('cards_set')}
             label={'voir le set'}
           />
           <TimerComponent endTimestamp={lastTimePull + pullTimer} />
-        </>
+        </div>
       ),
     },
     {

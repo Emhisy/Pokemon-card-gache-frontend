@@ -5,7 +5,7 @@ export { LoadingComponent } from './global/loading.component';
 export { TimerComponent } from './global/timer.component';
 export { ConnectionComponent } from './home/connection.component';
 export { MainComponent } from './home/main.component';
-export { LadderComponent } from './ladder/ladder.component';
+export { CardLadderComponent } from './ladder/card_ladder.component';
 export { CardOwnedComponent } from './my_cards/cards_own.component';
 export { CardsPullButtonComponent } from './my_cards/cards_pull_button.component';
 export { CardsPullResultComponent } from './my_cards/cards_pull_result.component';
