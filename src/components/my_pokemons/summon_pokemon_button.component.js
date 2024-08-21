@@ -5,7 +5,7 @@ export const SummonPokemonButtonComponent = ({ onClick }) => {
   const summonTimer = parseInt(localStorage.getItem('summonTimer'));
   const lastTimeSummon = parseInt(localStorage.getItem('lastTimeSummon'), 10);
   const isTooSoonToSummon =
-    summonTimer <= Math.floor(Date.now() / 1000) - lastTimeSummon;
+    summonTimer >= Math.floor(Date.now() / 1000) - lastTimeSummon;
 
   return (
     <div className="main-w mr-0 flex flex-col">

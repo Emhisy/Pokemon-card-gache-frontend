@@ -5,14 +5,14 @@ export const CardsPullButtonComponent = ({ onClick, setHeader }) => {
   const pullTimer = parseInt(localStorage.getItem('pullTimer'));
   const lastTimePull = parseInt(localStorage.getItem('lastTimePull'), 10);
   const isTooSoonToPull =
-    pullTimer <= Math.floor(Date.now() / 1000) - lastTimePull;
+    pullTimer >= Math.floor(Date.now() / 1000) - lastTimePull;
 
   return (
     <div className="main-w mx-auto flex flex-col items-center justify-center">
       <img
         src={`/img/banner/${localStorage.getItem('setId')}.jpg`}
         alt="summon"
-        onClick={setHeader}
+        onClick={() => setHeader('cards_set')}
       />
       {isTooSoonToPull ? (
         <TimerComponent endTimestamp={lastTimePull + pullTimer} />

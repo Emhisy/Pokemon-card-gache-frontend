@@ -16,13 +16,13 @@ export const CarouselComponent = ({
         <img
           src={`/img/icon/${localStorage.getItem('setId')}.png`}
           alt="Booster"
-          className="w-24 -mt-5"
+          className="w-24"
         />
       ),
       content: (
         <CardsPullButtonComponent
           onClick={handlePullClick}
-          setHeader={() => setHeader('cards_set')}
+          setHeader={setHeader}
         />
       ),
     },
@@ -41,7 +41,7 @@ export const CarouselComponent = ({
         {tabs.map((tab, index) => (
           <div
             key={tab.id}
-            className={`mx-2 rounded-lg px-7 text-xs font-medium uppercase cursor-pointer h-10 ${
+            className={`mx-2 rounded-lg px-7 text-xs font-medium uppercase cursor-pointer h-10 flex items-center justify-center ${
               current === index ? 'bg-yellow-100' : 'bg-white'
             } `}
             aria-selected={current === index}
