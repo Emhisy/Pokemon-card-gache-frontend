@@ -12,7 +12,7 @@ export const SummonPokemonButtonComponent = ({ onClick }) => {
       <img
         src={`/img/banner/banner-${Math.floor(Math.random() * 4) + 1}.gif`}
         alt="summon"
-        className="max-w-[1240px] w-full h-auto mx-auto cursor-pointer"
+        className="max-w-[1240px] w-full h-auto mx-auto"
       />
       {isTooSoonToSummon ? (
         <TimerComponent endTimestamp={lastTimeSummon + summonTimer} />

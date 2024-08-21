@@ -10,6 +10,7 @@ export const CardsPullButtonComponent = ({ onClick, setHeader }) => {
   return (
     <div className="main-w mx-auto flex flex-col items-center justify-center">
       <img
+        className="max-w-[1240px] w-full h-auto mx-auto cursor-pointer"
         src={`/img/banner/${localStorage.getItem('setId')}.jpg`}
         alt="summon"
         onClick={() => setHeader('cards_set')}

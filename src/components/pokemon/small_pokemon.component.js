@@ -30,7 +30,7 @@ export const SmallPokemonComponent = ({ pokemon }) => {
           </div>
           <div className="relative z-3 flex flex-col items-start ">
             <span className="capitalize text-white font-bold text-sm leading-[16px]">
-              {pokemon.name} <ShinyStarComponent />
+              {pokemon.name} <ShinyStarComponent isShiny={pokemon.isShiny} />
             </span>
             <div className="flex flex-row gap-2">
               {pokemon.types.map((type) => (

@@ -5,7 +5,7 @@ import { SummonAnimationComponent } from './summun_animation.component';
 export const SummonResultComponent = ({ pokemonSummoned, pokemons }) => {
   const getColorStatus = (status) => {
     switch (status) {
-      case 'commun':
+      case 'common':
         return 'bg-slate-300';
       case ' subLegendary':
         return 'bg-blue-300';
@@ -137,14 +137,13 @@ export const SummonResultComponent = ({ pokemonSummoned, pokemons }) => {
           <span className="font-bold">Faiblesses</span>
           <div className="flex flex-row flex-wrap">
             {Object.keys(pokemonSummoned.weaknesses).map((type) => (
-              <>
+              <div key={`${type}-weakness`}>
                 <div
-                  key={type}
                   className={`text-center w-20 p-1 type-${type} rounded-md font-bold text-md text-white m-0.5`}
                 >
                   {type}
                 </div>
-              </>
+              </div>
             ))}
           </div>
         </div>
@@ -152,26 +151,28 @@ export const SummonResultComponent = ({ pokemonSummoned, pokemons }) => {
           <span className="font-bold">Résistances</span>
           <div className="flex flex-row flex-wrap">
             {Object.keys(pokemonSummoned.resistances).map((type) => (
-              <>
+              <div key={`${type}-resistance`}>
                 <div
                   key={type}
                   className={`text-center w-20 p-1 type-${type} rounded-md font-bold text-md text-white m-0.5`}
                 >
                   {type}
                 </div>
-              </>
+              </div>
             ))}
           </div>
         </div>
       </div>
       <div className="flex flex-row flex-wrap justify-center items-center sm:mt-0 mt-10">
         {pokemons.map((pokemon) => (
-          <SimplePokemonTeamComponent
-            pokemon={pokemon}
-            spriteUrl={getSpriteUrl(pokemon.pokemonId, pokemon.isShiny)}
-            handleKeepClick={handleKeepClick}
-            isTeamFull={pokemons.length > 5}
-          />
+          <div key={pokemon.pokemonId}>
+            <SimplePokemonTeamComponent
+              pokemon={pokemon}
+              spriteUrl={getSpriteUrl(pokemon.pokemonId, pokemon.isShiny)}
+              handleKeepClick={handleKeepClick}
+              isTeamFull={pokemons.length > 5}
+            />
+          </div>
         ))}
       </div>
     </div>
