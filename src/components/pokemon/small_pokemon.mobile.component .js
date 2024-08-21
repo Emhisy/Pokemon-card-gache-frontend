@@ -8,7 +8,6 @@ export const SmallPokemonMobileComponent = ({ pokemon }) => {
     // 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
     return `${baseUrl}${isShiny ? 'shiny/' : ''}${pokemonId}.gif`;
   };
-  console.log(pokemon);
 
   return (
     <div className="bg-gradient-to-b from-blue-300 to-blue-400 py-2 rounded-md">
