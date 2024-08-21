@@ -1,3 +1,5 @@
+import { ShinyStarComponent } from './shiny_star.component';
+
 export const SmallPokemonComponent = ({ pokemon }) => {
   const getImageUrl = (pokemonId, isShiny = false) => {
     const baseUrl =
@@ -28,7 +30,7 @@ export const SmallPokemonComponent = ({ pokemon }) => {
           </div>
           <div className="relative z-3 flex flex-col items-start ">
             <span className="capitalize text-white font-bold text-sm leading-[16px]">
-              {pokemon.name}
+              {pokemon.name} <ShinyStarComponent />
             </span>
             <div className="flex flex-row gap-2">
               {pokemon.types.map((type) => (
