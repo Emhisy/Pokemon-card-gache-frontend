@@ -1,4 +1,4 @@
-import { ShinyStarComponent } from './shiny_star.component';
+import { ShinyStarComponent } from '../index';
 
 export const SmallPokemonComponent = ({ pokemon }) => {
   const getImageUrl = (pokemonId, isShiny = false) => {
@@ -8,10 +8,15 @@ export const SmallPokemonComponent = ({ pokemon }) => {
     // 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
     return `${baseUrl}${isShiny ? 'shiny/' : ''}${pokemonId}.gif`;
   };
+  console.log(pokemon);
 
   return (
     <div>
-      <div className="w-[150px] h-[150px] m-4 relative">
+      <div
+        className={`${
+          pokemon.isShiny ? 'shiny-border' : ''
+        } w-[150px] h-[150px] m-4 relative`}
+      >
         <div
           className={`relative p-2 w-full h-full rounded-lg flex flex-col items-start layout-0 type-${pokemon.types[0]}`}
         >
@@ -29,8 +34,9 @@ export const SmallPokemonComponent = ({ pokemon }) => {
             ></div>
           </div>
           <div className="relative z-3 flex flex-col items-start ">
-            <span className="capitalize text-white font-bold text-sm leading-[16px]">
-              {pokemon.name} <ShinyStarComponent isShiny={pokemon.isShiny} />
+            <span className="flex flex-row items-center capitalize text-white font-bold text-l mb-2">
+              <ShinyStarComponent isShiny={pokemon.isShiny} />{' '}
+              <div className="mx-2">{pokemon.name} </div>
             </span>
             <div className="flex flex-row gap-2">
               {pokemon.types.map((type) => (

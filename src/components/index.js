@@ -14,4 +14,5 @@ export { SummonPokemonButtonComponent } from './my_pokemons/summon_pokemon_butto
 export { SummonResultComponent } from './my_pokemons/summon_result.component';
 export { SummonAnimationComponent } from './my_pokemons/summun_animation.component';
 export { MovingPokemonComponent } from './pokemon/moving_pokemon.component';
+export { ShinyStarComponent } from './pokemon/shiny_star.component';
 export { SmallPokemonComponent } from './pokemon/small_pokemon.component';
