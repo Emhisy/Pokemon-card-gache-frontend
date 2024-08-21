@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { ButtonComponent } from '../global/button.component';
-import { TimerComponent } from '../global/timer.component';
 import { CardsPullButtonComponent } from '../my_cards/cards_pull_button.component';
 import { SummonPokemonButtonComponent } from '../my_pokemons/summon_pokemon_button.component';
 
@@ -10,16 +8,6 @@ export const CarouselComponent = ({
   setHeader,
 }) => {
   const [current, setCurrent] = useState(0);
-
-  const summonTimer = parseInt(localStorage.getItem('summonTimer'));
-  const lastTimeSummon = parseInt(localStorage.getItem('lastTimeSummon'), 10);
-  const isTooSoonToSummon =
-    summonTimer >= Math.floor(Date.now() / 1000) - lastTimeSummon;
-
-  const pullTimer = parseInt(localStorage.getItem('pullTimer'));
-  const lastTimePull = parseInt(localStorage.getItem('lastTimePull'), 10);
-  const isTooSoonToPull =
-    pullTimer >= Math.floor(Date.now() / 1000) - lastTimePull;
 
   const tabs = [
     {
@@ -31,16 +19,11 @@ export const CarouselComponent = ({
           className="w-24 -mt-5"
         />
       ),
-      content: !isTooSoonToPull ? (
-        <CardsPullButtonComponent onClick={handlePullClick} />
-      ) : (
-        <div>
-          <ButtonComponent
-            onClick={() => setHeader('cards_set')}
-            label={'voir le set'}
-          />
-          <TimerComponent endTimestamp={lastTimePull + pullTimer} />
-        </div>
+      content: (
+        <CardsPullButtonComponent
+          onClick={handlePullClick}
+          setHeader={() => setHeader('cards_set')}
+        />
       ),
     },
     {
@@ -48,11 +31,7 @@ export const CarouselComponent = ({
       icon: (
         <img src="/img/icon/pokemon.png" alt="Booster" className="w-16 -mt-6" />
       ),
-      content: !isTooSoonToSummon ? (
-        <SummonPokemonButtonComponent onClick={handleSummonClick} />
-      ) : (
-        <TimerComponent endTimestamp={lastTimeSummon + summonTimer} />
-      ),
+      content: <SummonPokemonButtonComponent onClick={handleSummonClick} />,
     },
   ];
 
