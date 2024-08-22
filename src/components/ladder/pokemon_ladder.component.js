@@ -3,7 +3,7 @@ import { isMobile } from 'react-device-detect';
 import { getPokemonLadderUtil } from '../../util/pokemon.util';
 import { LoadingComponent } from '../global/loading.component';
 import { SmallPokemonComponent } from '../pokemon/small_pokemon.component';
-import { SmallPokemonMobileComponent } from '../pokemon/small_pokemon.mobile.component ';
+import { SmallPokemonMobileComponent } from '../pokemon/small_pokemon.mobile.component';
 
 const PokemonLadderComponent = () => {
   const [ladder, setLadder] = useState([]);

@@ -1,5 +1,5 @@
 import { isMobile } from 'react-device-detect';
-import { SmallPokemonMobileComponent } from '../pokemon/small_pokemon.mobile.component ';
+import { SmallPokemonMobileComponent } from '../pokemon/small_pokemon.mobile.component';
 import { PokemonComponent } from './pokemon.component';
 
 export const PokemonTeamComponent = ({ pokemons }) => {

@@ -1,122 +1,116 @@
 @keyframes gradientShift {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: 200% 0;
-    }
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .card .card__back__rotate {
-    backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .card__back__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
 }
 
 .card .card_rarity_shine {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-    pointer-events: none;
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
-.card[data-series='Scarlet & Violet'] .card_rarity_shine::after {
-    filter: blur(1.5rem);
+.card .card_rarity_shine::after {
+  filter: blur(1.5rem);
 }
 
-.card[data-rarity='silver'][data-series='Scarlet & Violet']
-    .card_rarity_shine::before,
-.card[data-rarity='silver'][data-series='Scarlet & Violet']
-    .card_rarity_shine::after {
-    --step: 5%;
-    content: '';
-    position: absolute;
-    inset: -0.5rem;
-    border-radius: inherit;
-    background: linear-gradient(
-        45deg,
-        #dedede,
-        #ffffff 16%,
-        #dedede 21%,
-        #ffffff 24%,
-        #454545 27%,
-        #dedede 36%,
-        #ffffff 45%,
-        #ffffff 60%,
-        #454545 72%,
-        #ffffff 80%,
-        #dedede 84%,
-        #a1a1a1
-    );
-    background-size: 400%;
-    animation: gradientShift 20s linear infinite;
+.card[data-rarity='silver'] .card_rarity_shine::before,
+.card[data-rarity='silver'] .card_rarity_shine::after {
+  --step: 5%;
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: inherit;
+  background: linear-gradient(
+    45deg,
+    #dedede,
+    #ffffff 16%,
+    #dedede 21%,
+    #ffffff 24%,
+    #454545 27%,
+    #dedede 36%,
+    #ffffff 45%,
+    #ffffff 60%,
+    #454545 72%,
+    #ffffff 80%,
+    #dedede 84%,
+    #a1a1a1
+  );
+  background-size: 400%;
+  animation: gradientShift 20s linear infinite;
 }
 
-.card[data-rarity='gold'][data-series='Scarlet & Violet']
-    .card_rarity_shine::before,
-.card[data-rarity='gold'][data-series='Scarlet & Violet']
-    .card_rarity_shine::after {
-    --step: 5%;
-    content: '';
-    position: absolute;
-    inset: -0.5rem;
-    border-radius: inherit;
-    background: linear-gradient(
-        45deg,
-        #f5c76b,
-        #fcf6ba 16%,
-        #f5c76b 21%,
-        #fcf6ba 24%,
-        #aa771c 27%,
-        #f5c76b 36%,
-        #fcf6ba 45%,
-        #fcf6ba 60%,
-        #aa771c 72%,
-        #fcf6ba 80%,
-        #f5c76b 84%,
-        #f5c76b
-    );
-    background-size: 400%;
-    animation: gradientShift 20s linear infinite;
+.card[data-rarity='gold'] .card_rarity_shine::before,
+.card[data-rarity='gold'] .card_rarity_shine::after {
+  --step: 5%;
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: inherit;
+  background: linear-gradient(
+    45deg,
+    #f5c76b,
+    #fcf6ba 16%,
+    #f5c76b 21%,
+    #fcf6ba 24%,
+    #aa771c 27%,
+    #f5c76b 36%,
+    #fcf6ba 45%,
+    #fcf6ba 60%,
+    #aa771c 72%,
+    #fcf6ba 80%,
+    #f5c76b 84%,
+    #f5c76b
+  );
+  background-size: 400%;
+  animation: gradientShift 20s linear infinite;
 }
 
-.card[data-rarity='rainbow'][data-series='Scarlet & Violet']
-    .card_rarity_shine::before,
-.card[data-rarity='rainbow'][data-series='Scarlet & Violet']
-    .card_rarity_shine::after {
-    --step: 5%;
-    content: '';
-    position: absolute;
-    inset: -0.5rem;
-    border-radius: inherit;
-    background: linear-gradient(
-        45deg,
-        #fb0094 16%,
-        #0000ff 24%,
-        #00ff00 27%,
-        #ffff00 36%,
-        #ff0000 45%,
+.card[data-rarity='rainbow'] .card_rarity_shine::before,
+.card[data-rarity='rainbow'] .card_rarity_shine::after {
+  --step: 5%;
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: inherit;
+  background: linear-gradient(
+    45deg,
+    #fb0094 16%,
+    #0000ff 24%,
+    #00ff00 27%,
+    #ffff00 36%,
+    #ff0000 45%,
 
-        #fb0094 60%,
-        #0000ff 72%,
-        #00ff00 80%,
-        #ffff00 84%,
-        #ff0000
-    );
-    background-size: 400%;
-    animation: gradientShift 20s linear infinite;
+    #fb0094 60%,
+    #0000ff 72%,
+    #00ff00 80%,
+    #ffff00 84%,
+    #ff0000
+  );
+  background-size: 400%;
+  animation: gradientShift 20s linear infinite;
 }
